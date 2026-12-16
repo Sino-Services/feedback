@@ -74,7 +74,7 @@ details{margin-top:40px;border-top:1px solid var(--line);padding-top:14px}summar
 .pt[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
 .pt .x{opacity:.7;font-size:17px;line-height:1}
 .add{border:1px dashed var(--tealx);background:none;color:var(--tealx);border-radius:999px;padding:9px 16px;font:15px Inter,sans-serif;cursor:pointer;min-height:44px}
-.prevnote{background:var(--hi);border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0 6px}.namebox{margin:12px 0 0;max-width:420px}.namebox label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.vnote{display:inline-block;background:var(--hi);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;margin:12px 0 0;color:var(--ink)}.prevnote{background:var(--hi);border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0 6px}.namebox{margin:12px 0 0;max-width:420px}.namebox label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
 input[type=text]{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
 input[type=text]:focus{outline:2px solid var(--tealx);outline-offset:1px}
 .voice{margin-top:18px}
@@ -118,6 +118,7 @@ input[type=text]:focus{outline:2px solid var(--tealx);outline-offset:1px}
       <button class="mic" id="mic" aria-label="Microphone"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg></button>
       <div class="vtxt"><b data-t="vh"></b><div class="state" id="micstate"></div></div>
     </div>
+    <div class="vnote" data-t="vnote"></div>
     <textarea id="raw"></textarea>
     <div class="row"><button class="btn" id="fill" data-t="fill"></button><label class="up"><span data-t="upl"></span><input type="file" id="file" accept="audio/*" hidden></label></div>
     <div class="msg" id="verr"></div>
@@ -149,11 +150,20 @@ function api_(action, payload) {
   return fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({action, payload})})
     .then(r => r.json()).then(j => { if (!j.ok) throw new Error(j.error || 'Server error'); return j.result; });
 }
+const CODE = new URLSearchParams(location.search).get('c') || '';
+// сигнал о проблеме: пишется во вкладку Alerts и приходит письмом владельцу (с ограничением частоты)
+function report(kind, detail, quiet) {
+  try {
+    fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, keepalive: true,
+      body: JSON.stringify({action: 'log', payload: {kind, detail: String(detail || '').slice(0, 1500), code: CODE, quiet: !!quiet, ua: navigator.userAgent, url: location.href}})}).catch(() => {});
+  } catch (e) {}
+}
+window.addEventListener('error', e => report('js', (e.message || '') + ' @' + (e.lineno || '')));
+window.addEventListener('unhandledrejection', e => report('js', 'promise: ' + String(e.reason && e.reason.message || e.reason)));
 window.addEventListener('DOMContentLoaded', () => {
-  const code = new URLSearchParams(location.search).get('c') || '';
-  api_('client', {code})
+  api_('client', {code: CODE})
     .then(d => { document.getElementById('boot').remove(); main(d); })
-    .catch(() => { document.getElementById('boot').textContent = 'Не удалось загрузить анкету. Обновите страницу. / Could not load the survey, please refresh.'; });
+    .catch(e => { report('load', String(e && e.message || e)); document.getElementById('boot').textContent = 'Не удалось загрузить анкету. Обновите страницу. / Could not load the survey, please refresh.'; });
 });
 
 function main(DATA) {
@@ -162,13 +172,16 @@ const MAIN = (C.contacts && C.contacts[0]) || C.client || '';
 const T = {
  ru: {h1: 'Ваш взгляд на нашу работу в 2026 году',
   lead: () => [`Благодарим вас за доверие. Мы понимаем, что обратная связь — это ваше время, которое вы уделяете нам, и вы вправе от неё отказаться. Поэтому мы постарались сделать анкету максимально простой, чтобы она заняла у вас минимум времени. Так или иначе, вашим главным интересом может быть то, что мы сможем услышать ваши комментарии и замечания, исправиться и сделаться для вас ещё более надёжными, быстрыми и удобными.`, `Будем очень благодарны, если вы всё же найдёте пару минут. Удобнее всего ответить голосом: просто наговорите ответ в микрофон, и система сама разложит всё по пунктам.`],
-  vk: 'Рекомендуем · быстрее', vt: 'Ответить голосом', vp: 'Три вопроса перед глазами. Говорите в любом порядке — AI разложит ответ по полям, вы проверите и отправите.',
+  vk: 'Рекомендуем · быстрее', vt: 'Ответить голосом', vp: 'Три вопроса перед глазами. Говорите сколько угодно и в любом порядке — AI разложит ответ по полям, вы проверите и отправите.',
   fk: 'Классический вариант', ft: 'Заполнить вручную', fp: 'Три коротких блока: две оценки от 0 до 10 и поля для комментариев.', start: 'Начать',
   mgr: a => `Ответы и голосовые записи увидит только руководство Sino Services. Ваш менеджер — ${a}.`, back: '← Назад',
   resp: 'Кто отвечает', mainResp: 'Основной ответ', optional: 'Необязательно', prev: n => n === 1 ? 'По этой ссылке уже ответил 1 человек — спасибо! Если вы коллега, укажите, пожалуйста, своё имя.' : `По этой ссылке уже ответили ${n} человек — спасибо! Если вы коллега, укажите, пожалуйста, своё имя.`, add: '+ Добавить ещё одного отвечающего', yourname: 'Ваше имя', colleague: n => `Коллега ${n}`,
-  vh: 'Нажмите на микрофон и ответьте на вопросы ниже — в любом порядке, своими словами',
+  vh: 'Нажмите на микрофон и расскажите — в любом порядке, своими словами',
+  vnote: 'Время не ограничено',
   m0: 'Можно говорить на любом языке. Оценки называйте числом, например «менеджер — восемь». Нажмите ещё раз, чтобы закончить.',
-  m1: 'Идёт запись… нажмите ещё раз, чтобы закончить.', m2: 'Готово. Можно записать ещё или поправить текст.',
+  m1: (tm, d, n) => `● Идёт запись · ${tm}. Говорите сколько нужно, не блокируйте экран. Нажмите ещё раз, чтобы закончить.` + (n ? ` Расшифровано частей: ${d} из ${n}.` : ''),
+  mFin: (d, n) => `Расшифровываем запись… ${d} из ${n}`, mFail: 'Часть записи не удалось обработать. Она сохранена на странице — нажмите «Повторить».', retry: 'Повторить',
+  waitrec: 'Дождитесь, пока закончится запись и расшифровка.', m2: 'Готово. Можно записать ещё или поправить текст.',
   mOff: 'Микрофон недоступен — напечатайте ответ в поле ниже или загрузите голосовое сообщение.',
   mNo: 'Нет доступа к микрофону. Разрешите его в настройках браузера или напечатайте ответ ниже.',
   mKb: 'Браузер не дал доступ к микрофону. Нажмите на поле ниже, затем на 🎤 на клавиатуре телефона и говорите. Потом — «Разложить по вопросам».',
@@ -185,12 +198,15 @@ const T = {
   sC: 'Планы на 2027 год', sCd: 'Необязательно, но нам очень поможет: так мы сможем заранее подготовиться к вашим задачам.'},
  en: {h1: 'Your view of our work in 2026',
   lead: () => [`Thank you for your trust. We know that feedback means giving us your time, and that you are free to decline. So we have made this survey as simple as we could, so that it takes as little of your time as possible. Either way, what matters most for you is that we hear your comments and concerns, fix what needs fixing and become even more reliable, faster and more convenient for you.`, `We would be very grateful if you could spare a couple of minutes. The easiest way is to answer by voice: just speak into the microphone, and the system will sort everything into the questions for you.`],
-  vk: 'Recommended · faster', vt: 'Answer by voice', vp: 'Three questions stay on screen. Speak in any order — AI sorts your words into the fields, you check and send.',
+  vk: 'Recommended · faster', vt: 'Answer by voice', vp: 'Three questions stay on screen. Speak as long as you like, in any order — AI sorts your words into the fields, you check and send.',
   fk: 'Classic', ft: 'Fill in by hand', fp: 'Three short blocks: two 0–10 ratings and comment boxes.', start: 'Start',
   mgr: a => `Only Sino Services management will see your answers and voice recordings. Your manager is ${a}.`, back: '← Back',
   resp: 'Who is answering', mainResp: 'Main response', optional: 'Optional', prev: n => `${n === 1 ? '1 person has' : n + ' people have'} already answered via this link — thank you! If you are a colleague, please enter your name.`, add: '+ Add another respondent', yourname: 'Your name', colleague: n => `Colleague ${n}`,
-  vh: 'Tap the microphone and answer the questions below — in any order, in your own words',
-  m0: 'Any language is fine. Say scores as numbers, e.g. “manager — eight”. Tap again to finish.', m1: 'Recording… tap again to finish.', m2: 'Done. Record more or edit the text.',
+  vh: 'Tap the microphone and tell us — in any order, in your own words',
+  vnote: 'No time limit',
+  m0: 'Any language is fine. Say scores as numbers, e.g. “manager — eight”. Tap again to finish.', m1: (tm, d, n) => `● Recording · ${tm}. Speak as long as you need and keep the screen on. Tap again to finish.` + (n ? ` Parts transcribed: ${d} of ${n}.` : ''),
+  mFin: (d, n) => `Transcribing the recording… ${d} of ${n}`, mFail: 'Part of the recording could not be processed. It is kept on this page — tap “Retry”.', retry: 'Retry',
+  waitrec: 'Please wait until the recording and transcription are finished.', m2: 'Done. Record more or edit the text.',
   mOff: 'Microphone is not available — type your answer below or upload a voice message.',
   mNo: 'No microphone access. Allow it in your browser settings or type your answer below.',
   mKb: 'The browser blocked the microphone. Tap the box below, then the 🎤 key on your phone keyboard and speak. Then tap “Sort into questions”.',
@@ -226,6 +242,10 @@ const PREV = +DATA.prev || 0;
 const P = [{name: '', main: true, ans: {}, raw: '', filled: [], audio: []}];
 let cur = 0;
 const ans = () => P[cur].ans;
+const DKEY = 'sinofb:' + CODE;
+function saveDraft() { try { localStorage.setItem(DKEY, JSON.stringify({P: P.map(p => ({name: p.name, main: p.main, ans: p.ans, raw: p.raw, filled: p.filled, audio: p.audio})), at: Date.now()})); } catch (e) {} }
+function clearDraft() { try { localStorage.removeItem(DKEY); } catch (e) {} }
+try { const d = JSON.parse(localStorage.getItem(DKEY) || 'null'); if (d && d.P && d.P.length && Date.now() - d.at < 7 * 864e5) P.splice(0, P.length, ...d.P); } catch (e) {}
 const label = (p, i) => p.name.trim() || (p.main ? t('mainResp') : t('colleague')(i + 1));
 
 function renderPeople() {
@@ -244,7 +264,7 @@ $('#people').addEventListener('click', e => {
   if (e.target.closest('#addp')) { saveRaw(); P.push({name: '', ans: {}, raw: '', filled: [], audio: []}); cur = P.length - 1; show(); $('#pname').focus(); return; }
   const b = e.target.closest('.pt'); if (b) { saveRaw(); cur = +b.dataset.i; show(); }
 });
-$('#pname').addEventListener('input', e => { P[cur].name = e.target.value; $$('.pt')[cur].firstChild.textContent = label(P[cur], cur); });
+$('#pname').addEventListener('input', e => { P[cur].name = e.target.value; saveDraft(); $$('.pt')[cur].firstChild.textContent = label(P[cur], cur); });
 function saveRaw() { P[cur].raw = $('#raw').value; }
 
 function render() {
@@ -270,8 +290,9 @@ function show() {
   micText();
 }
 $$('.lang button').forEach(b => b.addEventListener('click', () => { saveRaw(); L = b.dataset.l; render(); }));
-$('#qs').addEventListener('click', e => { const b = e.target.closest('.scale button'); if (!b) return; const s = b.parentElement; ans()[s.dataset.k] = +b.textContent; [...s.children].forEach(x => x.setAttribute('aria-pressed', x === b)); });
-$('#qs').addEventListener('input', e => { if (e.target.dataset.k) ans()[e.target.dataset.k] = e.target.value; });
+$('#qs').addEventListener('click', e => { const b = e.target.closest('.scale button'); if (!b) return; const s = b.parentElement; ans()[s.dataset.k] = +b.textContent; [...s.children].forEach(x => x.setAttribute('aria-pressed', x === b)); saveDraft(); });
+$('#qs').addEventListener('input', e => { if (e.target.dataset.k) { ans()[e.target.dataset.k] = e.target.value; saveDraft(); } });
+$('#raw').addEventListener('input', e => { P[cur].raw = e.target.value; saveDraft(); });
 
 function go(id) {
   if (id === 'voice' || id === 'form') { voiceMode = id === 'voice'; $('#voice').hidden = !voiceMode; id = 'form'; }
@@ -280,27 +301,103 @@ function go(id) {
 }
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); });
 
-// ---- запись (MediaRecorder) ----
-let rec = null, chunks = [], micState = 'm0', busy = false, micBlocked = false;
+// ---- запись: без ограничения по длительности ----
+// Запись режется на части по 2 минуты; каждая часть сразу уходит на расшифровку, пока человек продолжает говорить.
+const SEG_SEC = 120;
+let rec = null, stream = null, recOn = false, segTimer = null, clock = null, t0 = 0, wake = null;
+let queue = Promise.resolve(), total = 0, done = 0, failed = [], micState = 'm0', busy = false, micBlocked = false;
 const isTouch = matchMedia('(pointer:coarse)').matches;
 const mic = $('#mic'), raw = $('#raw'), fab = $('#fab');
-function micText() { $('#micstate').textContent = t(micState); }
+const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+function micText() {
+  const v = t(micState);
+  $('#micstate').textContent = typeof v === 'function' ? (micState === 'm1' ? v(mmss((Date.now() - t0) / 1000), done, total) : v(done, total)) : v;
+}
 if (!(navigator.mediaDevices && window.MediaRecorder)) { micBlocked = true; micState = isTouch ? 'mKb' : 'mOff'; }
+const recType = () => ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(x => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(x)) || '';
+
 async function toggleRec() {
+  if (recOn) { stopRec(); return; }
   if (busy) return;
-  if (rec && rec.state === 'recording') { rec.stop(); return; }
   if (micBlocked) { raw.scrollIntoView({block: 'center'}); raw.focus(); return; }
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({audio: true});
-    const type = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(x => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(x)) || '';
-    rec = new MediaRecorder(stream, type ? {mimeType: type} : undefined); chunks = [];
-    rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-    rec.onstop = () => { stream.getTracks().forEach(x => x.stop()); mic.classList.remove('rec'); fab.classList.remove('rec'); sendAudio(new Blob(chunks, {type: rec.mimeType || type || 'audio/webm'})); };
-    rec.start(); mic.classList.add('rec'); fab.classList.add('rec'); micState = 'm1'; micText();
+    stream = await navigator.mediaDevices.getUserMedia({audio: true});
   } catch (e) {
-    micBlocked = true; micState = isTouch ? 'mKb' : 'mNo'; micText();
-    raw.focus(); raw.scrollIntoView({block: 'center', behavior: 'smooth'});
+    micBlocked = true; micState = isTouch ? 'mKb' : 'mNo'; micText(); report('mic_denied', String(e && e.name || e), true);
+    raw.focus(); raw.scrollIntoView({block: 'center', behavior: 'smooth'}); return;
   }
+  stream.getTracks().forEach(tr => tr.addEventListener('ended', () => { if (recOn) { report('mic_ended', 'audio track ended during recording'); stopRec(); } }));
+  try { wake = await navigator.wakeLock?.request('screen'); } catch (e) { /* не критично */ }
+  recOn = true; t0 = Date.now(); total = 0; done = 0; failed = [];
+  mic.classList.add('rec'); fab.classList.add('rec'); micState = 'm1'; micText();
+  clock = setInterval(micText, 1000);
+  startSeg();
+}
+function startSeg() {
+  const type = recType(), parts = [], who = cur;
+  const r = new MediaRecorder(stream, type ? {mimeType: type} : undefined);
+  r.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
+  r.onerror = e => report('recorder', String(e.error || e));
+  r.onstop = () => {
+    if (parts.length) enqueue(new Blob(parts, {type: r.mimeType || type || 'audio/webm'}), who);
+    if (recOn) startSeg(); else afterStop();
+  };
+  r.start(1000); rec = r;
+  segTimer = setTimeout(() => { if (r.state === 'recording') r.stop(); }, SEG_SEC * 1000);
+}
+function stopRec() {
+  recOn = false; clearTimeout(segTimer);
+  if (rec && rec.state === 'recording') rec.stop(); else afterStop();
+}
+function afterStop() {
+  clearInterval(clock);
+  if (stream) stream.getTracks().forEach(x => x.stop());
+  try { wake && wake.release(); } catch (e) {}
+  mic.classList.remove('rec'); fab.classList.remove('rec');
+  finish();
+}
+// когда все части расшифрованы — раскладываем весь текст по вопросам
+async function finish() {
+  lock(true); micState = 'mFin'; micText();
+  await queue;
+  lock(false);
+  if (failed.length) { micState = 'mFail'; micText(); showRetry(true); return; }
+  micState = 'm2'; micText();
+  if (raw.value.trim().length >= 15) process();
+}
+function enqueue(blob, who) {
+  total++; micText();
+  queue = queue.then(() => transcribeBlob(blob, who)).catch(() => {});
+}
+async function transcribeBlob(blob, who) {
+  let pieces;
+  try { pieces = await toWavPieces(blob); } catch (e) { pieces = [blob]; }   // не смогли перекодировать — отправим как есть
+  for (const piece of pieces) {
+    const b64 = await b64of(piece);
+    let ok = false, lastErr = '';
+    for (let a = 0; a < 3 && !ok; a++) {
+      try {
+        const r = await api_('transcribe', {code: C.code, who: label(P[who], who), audio: b64, mime: piece.type, lang: L});
+        const p = P[who];
+        if (r.text) p.raw = (p.raw.trim() ? p.raw.trim() + '\n' : '') + r.text.trim();
+        if (r.audioUrl) p.audio.push(r.audioUrl);
+        if (who === cur) raw.value = p.raw;
+        saveDraft(); ok = true;
+      } catch (e) { lastErr = String(e && e.message || e); await new Promise(res => setTimeout(res, 2000 * (a + 1))); }
+    }
+    if (!ok) { failed.push({blob: piece, who}); report('transcribe', lastErr); }
+  }
+  done++; micText();
+}
+function showRetry(v) {
+  let b = $('#retry');
+  if (v && !b) { b = document.createElement('button'); b.id = 'retry'; b.className = 'btn ghost'; b.style.marginLeft = '10px'; b.onclick = retry; $('#verr').after(b); }
+  if (b) { b.hidden = !v; b.textContent = t('retry'); }
+}
+function retry() {
+  const list = failed; failed = []; showRetry(false); total = list.length; done = 0;
+  list.forEach(x => { total--; enqueue(x.blob, x.who); });
+  finish();
 }
 mic.addEventListener('click', toggleRec);
 fab.addEventListener('click', toggleRec);
@@ -308,16 +405,27 @@ fab.addEventListener('click', toggleRec);
 let micVisible = true;
 new IntersectionObserver(es => { micVisible = es[0].isIntersecting; fabCheck(); }).observe(mic);
 function fabCheck() { fab.classList.toggle('show', voiceMode && $('#s-form').classList.contains('on') && !micVisible && !micBlocked); }
-$('#file').addEventListener('change', e => { const f = e.target.files[0]; if (f) sendAudio(f); e.target.value = ''; });
+$('#file').addEventListener('change', e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f || busy || recOn) return;
+  total = 0; done = 0; failed = []; enqueue(f, cur); finish();
+});
 
-// Перекодируем в WAV 16 кГц моно: этот формат AI принимает надёжно
-async function toWav(blob) {
+// Перекодируем в WAV 16 кГц моно (этот формат AI принимает надёжно) и режем на части по SEG_SEC
+async function toWavPieces(blob) {
   const AC = window.AudioContext || window.webkitAudioContext;
-  const buf = await new AC().decodeAudioData(await blob.arrayBuffer());
-  const rate = 16000, len = Math.ceil(buf.duration * rate);
+  const ac = new AC();
+  const buf = await ac.decodeAudioData(await blob.arrayBuffer());
+  try { ac.close(); } catch (e) {}
+  const rate = 16000, len = Math.max(1, Math.ceil(buf.duration * rate));
   const off = new OfflineAudioContext(1, len, rate);
   const src = off.createBufferSource(); src.buffer = buf; src.connect(off.destination); src.start();
   const pcm = (await off.startRendering()).getChannelData(0);
+  const out = [], step = SEG_SEC * rate;
+  for (let s = 0; s < pcm.length; s += step) out.push(wav(pcm.subarray(s, Math.min(pcm.length, s + step)), rate));
+  return out;
+}
+function wav(pcm, rate) {
   const dv = new DataView(new ArrayBuffer(44 + pcm.length * 2));
   const w = (o, s) => [...s].forEach((c, i) => dv.setUint8(o + i, c.charCodeAt(0)));
   w(0, 'RIFF'); dv.setUint32(4, 36 + pcm.length * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
@@ -326,37 +434,32 @@ async function toWav(blob) {
   for (let i = 0; i < pcm.length; i++) { const v = Math.max(-1, Math.min(1, pcm[i])); dv.setInt16(44 + i * 2, v < 0 ? v * 0x8000 : v * 0x7fff, true); }
   return new Blob([dv], {type: 'audio/wav'});
 }
-async function sendAudio(blob) {
-  let b = blob;
-  try { b = await toWav(blob); } catch (e) { /* отправим как есть */ }
-  const r = new FileReader();
-  r.onload = () => process({audio: String(r.result).split(',')[1], mime: b.type});
-  r.readAsDataURL(b);
-}
+const b64of = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); });
+
 $('#fill').addEventListener('click', () => {
   if (raw.value.trim().length < 15) { msg(t('short'), true); return; }
-  process({});
+  process();
 });
 function msg(s, bad) { const e = $('#verr'); e.textContent = s; e.classList.toggle('bad', !!bad); }
-function lock(v) { busy = v; mic.disabled = v; fab.disabled = v; $('#fill').disabled = v; }
-function process(extra) {
-  const who = cur; lock(true);
+function lock(v) { busy = v; $('#fill').disabled = v; }
+function process() {
+  const who = cur; lock(true); P[who].raw = raw.value;
   $('#verr').innerHTML = '<span class="wait"></span>' + esc(t('proc')); $('#verr').classList.remove('bad');
-  api_('process', Object.assign({code: C.code, text: raw.value.trim(), lang: L, who: label(P[who], who)}, extra)).then(r => {
+  api_('process', {code: C.code, text: raw.value.trim(), lang: L, who: label(P[who], who)}).then(r => {
     lock(false);
     const p = P[who];
-    if (r.transcript) p.raw = r.transcript;
     const keys = Object.keys(r.answers || {});
     keys.forEach(k => { p.ans[k] = r.answers[k]; });
     p.filled = [...new Set(p.filled.concat(keys))];
-    if (r.audioUrl) p.audio.push(r.audioUrl);
     if (who === cur) show();
+    saveDraft();
     micState = 'm2'; micText(); msg(keys.length ? t('fillok') : t('fillerr'), !keys.length);
-  }, err => { lock(false); msg((err && err.message) || t('fillerr'), true); });
+  }, err => { lock(false); report('process', String(err && err.message || err)); msg(t('fillerr'), true); });
 }
 
 // ---- отправка: каждый отвечающий — отдельная строка в таблице ----
 $('#send').addEventListener('click', async () => {
+  if (recOn || busy) { $('#serr').textContent = t('waitrec'); return; }
   saveRaw(); $('#serr').textContent = '';
   // пустой «Основной ответ» не отправляем, если коллега заполнил только свой профиль
   const empty = p => !Object.values(p.ans).some(v => v !== '' && v != null) && !p.raw.trim();
@@ -375,8 +478,9 @@ $('#send').addEventListener('click', async () => {
       await api_('submit', {code: C.code, who: label(p, i), mode: voiceMode ? 'voice' : 'manual', lang: L, answers: p.ans, transcript: voiceMode ? p.raw.trim() : '', audio: p.audio.join('\n')});
       p.sent = true;
     }
-    go('thanks');
+    clearDraft(); go('thanks');
   } catch (e) {
+    report('submit', String(e && e.message || e));
     b.disabled = false; renderPeople(); $('#serr').textContent = t('senderr');
   }
 });
