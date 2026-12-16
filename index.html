@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sino Services — feedback 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8ecee);--mute:light-dark(#5b6168,#9aa6ab);--teal:#0b5d63;--tealx:light-dark(#0b5d63,#5fb7bd);--line:light-dark(#dfe3e6,#24363a);--soft:light-dark(#f2f6f6,#12201f);--hi:light-dark(#fff6df,#2a2410);--warn:#b4442b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:26px}h3{font-size:22px;margin:34px 0 4px}
+.top{background:var(--teal);color:#fff;padding:12px 20px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top b{font-weight:600}
+.lang{display:flex;gap:4px}.lang button{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:4px 10px;font:13px Inter,sans-serif;cursor:pointer;min-height:32px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--teal)}
+main{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+.lead{color:var(--mute);max-width:64ch;margin:12px 0 24px}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 26px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 16px;font:15px Inter,sans-serif;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.choose{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.opt{border:1px solid var(--line);border-radius:14px;padding:22px;text-align:left;background:var(--soft);color:var(--ink);cursor:pointer;font:inherit;position:relative}
+.opt.rec{border:2px solid var(--tealx)}
+.opt:hover,.opt:focus-visible{border-color:var(--tealx);outline:none}
+.opt .t{font-family:"Libre Caslon Text",serif;font-size:26px;display:block;margin:4px 0 8px}
+.opt .k{color:var(--tealx);font-weight:600;font-size:14px}
+.opt p{margin:0;color:var(--mute);font-size:15px}
+section{display:none}section.on{display:block}
+.back{background:none;border:0;color:var(--tealx);font:15px Inter,sans-serif;cursor:pointer;padding:8px 0;margin-bottom:6px}
+.voice{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 0 12px;margin-bottom:8px}
+.vrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mic{width:64px;height:64px;border-radius:50%;border:0;background:var(--teal);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.mic.rec{background:var(--warn);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(180,68,43,.18)}}
+@media(prefers-reduced-motion:reduce){.mic.rec{animation:none}}
+.vtxt{flex:1 1 260px}.state{color:var(--mute);font-size:14px}
+#raw{min-height:70px;margin-top:10px;font-size:15px}
+textarea{width:100%;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:96px;resize:vertical}
+textarea:focus{outline:2px solid var(--tealx);outline-offset:1px}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:46px}
+.btn.ghost{background:none;color:var(--tealx);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.sec{color:var(--mute);font-size:14px;max-width:64ch;margin:0 0 8px}
+.q{margin:22px 0;padding:2px 0;border-radius:10px;transition:background .3s}
+.q.filled{background:var(--hi);padding:10px;margin-inline:-10px}
+.q .h{display:block;font-weight:600;margin-bottom:2px}.q .d{color:var(--mute);font-size:14px;margin-bottom:8px}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.scale button{min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:15px Inter,sans-serif;cursor:pointer;padding:0}
+.scale button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px;gap:8px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.err{color:var(--warn);font-size:14px;margin-top:8px}
+.thanks h2{color:var(--tealx)}
+.resp{border-top:1px solid var(--line);padding:12px 0;font-size:14px}.resp b{font-weight:600}
+details{margin-top:40px;border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:44px}
+.mic:disabled{opacity:.5}.up{font-size:14px;color:var(--tealx);cursor:pointer;text-decoration:underline;background:none;border:0;padding:0;min-height:32px}
+.wait{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="boot" style="position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);color:var(--mute);font:16px Inter,sans-serif;z-index:9;padding:24px;text-align:center">Загрузка… / Loading…</div>
+<div class="top"><b>Sino Services</b><span data-t="tag"></span><div class="lang"><button data-l="ru" aria-pressed="true">RU</button><button data-l="en" aria-pressed="false">EN</button></div></div>
+<main>
+<section id="s-home" class="on">
+  <h1 data-t="h1"></h1>
+  <p class="lead" id="lead"></p>
+  <div><b data-t="who"></b></div>
+  <div class="who" id="who"></div>
+  <div class="choose">
+    <button class="opt rec" data-go="voice"><span class="k" data-t="vk"></span><span class="t" data-t="vt"></span><p data-t="vp"></p></button>
+    <button class="opt" data-go="form"><span class="k" data-t="fk"></span><span class="t" data-t="ft"></span><p data-t="fp"></p></button>
+  </div>
+  <p class="note" id="mgr"></p>
+</section>
+
+<section id="s-form">
+  <button class="back" data-go="home" data-t="back"></button>
+  <div class="voice" id="voice">
+    <div class="vrow">
+      <button class="mic" id="mic"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg></button>
+      <div class="vtxt"><b data-t="vh"></b><div class="state" id="micstate"></div></div>
+    </div>
+    <textarea id="raw"></textarea>
+    <div class="row"><button class="btn" id="fill" data-t="fill"></button><label class="up"><span data-t="upl"></span><input type="file" id="file" accept="audio/*" hidden></label><span class="err" id="verr"></span></div>
+  </div>
+  <div id="qs"></div>
+  <div class="row"><button class="btn" id="send" data-t="send"></button><span class="err" id="serr"></span></div>
+</section>
+
+<section id="s-bad"><h2>Ссылка недействительна / Invalid link</h2><p class="lead">Пожалуйста, откройте ссылку из письма ещё раз. Please open the link from the email again.</p></section>
+<section id="s-thanks" class="thanks">
+  <h2 data-t="thx"></h2>
+  <p class="lead" data-t="thxp"></p>
+  <div class="row"><button class="btn ghost" data-go="home" data-t="again"></button></div>
+</section>
+
+
+</main>
+<script>
+/* ===== Адрес Apps Script (Deploy → Web app URL, заканчивается на /exec) ===== */
+const API = 'PASTE_WEBAPP_URL_HERE';
+
+function api_(action, payload) {
+  return fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({action, payload})})
+    .then(r => r.json()).then(j => { if (!j.ok) throw new Error(j.error || 'Server error'); return j.result; });
+}
+// та же логика, что google.script.run в Apps Script, но через fetch
+window.google = {script: {}};
+Object.defineProperty(google.script, 'run', {get() {
+  let ok = () => {}, fail = () => {};
+  const r = {
+    withSuccessHandler(f) { ok = f; return r; }, withFailureHandler(f) { fail = f; return r; },
+    processAnswer(a) { api_('process', a).then(ok, fail); }, submitResponse(a) { api_('submit', a).then(ok, fail); }
+  };
+  return r;
+}});
+window.addEventListener('DOMContentLoaded', () => {
+  const code = new URLSearchParams(location.search).get('c') || '';
+  api_('client', {code})
+    .then(d => { document.getElementById('boot').remove(); main(d); })
+    .catch(() => { document.getElementById('boot').textContent = 'Не удалось загрузить анкету. Обновите страницу. / Could not load the survey, please refresh.'; });
+});
+
+function main(DATA) {
+const C = DATA.client || {contacts: []};
+const T = {
+ ru: {tag: 'Обратная связь · 2026', h1: 'Помогите нам стать лучше для вас', who: 'Кто отвечает?', team: 'Вся команда',
+  lead: n => `${n} — спасибо, что в 2026 году доверили нам ваши задачи. Нам важен ваш честный взгляд: что работает, а что стоит исправить.`,
+  vk: 'Рекомендуем · быстрее', vt: 'Наговорить с AI-помощником', vp: 'Все вопросы перед глазами. Говорите в любом порядке — AI сам разложит ответ по полям, вы проверите и отправите.',
+  fk: 'Классический вариант', ft: 'Заполнить вручную', fp: 'Те же вопросы: шкалы от 0 до 10 и несколько полей для комментариев.',
+  mgr: a => `Ответы увидит только руководство Sino Services. Ваш менеджер — ${a}.`, back: '← Назад',
+  vh: 'Нажмите на микрофон и ответьте на вопросы ниже — в любом порядке, своими словами',
+  m0: 'Можно говорить на любом языке. Оценки называйте числом, например «скорость — восемь». Нажмите ещё раз, чтобы закончить.',
+  m1: 'Идёт запись… нажмите ещё раз, чтобы закончить.', m2: 'Готово. Можно записать ещё или поправить текст.',
+  mOff: 'Микрофон недоступен — напечатайте ответ в поле ниже или загрузите голосовое сообщение, AI разложит его по вопросам.',
+  mNo: 'Нет доступа к микрофону. Разрешите его в браузере или напечатайте ответ ниже.',
+  mKb: 'Браузер не дал доступ к микрофону на этой странице. Проще всего: нажмите на поле ниже, затем на значок 🎤 на клавиатуре телефона и говорите — текст появится сам. Потом нажмите «Разложить по вопросам».',
+  rawph: 'Здесь появится расшифровка. Можно и напечатать.', fill: 'Разложить по вопросам', filling: 'Обрабатываем…', short: 'Скажите или напишите хотя бы пару предложений.',
+  upl: 'или загрузить голосовое сообщение', proc: 'Расшифровываем и раскладываем по вопросам…',
+  fillok: 'Готово — заполненные ответы подсвечены. Проверьте и дополните пустые.', fillerr: 'Не получилось обработать — попробуйте ещё раз или заполните поля вручную.',
+  send: 'Отправить', sending: 'Отправляем…', need: 'Поставьте хотя бы общие оценки менеджера и компании.', thx: 'Спасибо!',
+  thxp: 'Мы прочитаем каждое слово. Если вы оставили конкретное замечание, мы вернёмся к вам с тем, что изменили.', again: 'Ответить за другого коллегу',
+  lo: '0 — очень плохо', hi10: '10 — превосходно', senderr: 'Не удалось отправить, попробуйте ещё раз.',
+  sA: a => `Ваш менеджер — ${a}`, sAd: 'Оценивайте только то, на что менеджер мог повлиять: не сроки госорганов, не решения банков и не стоимость услуг.',
+  sB: 'Sino Services в целом', sBd: 'Здесь — о компании: услуги, процессы, сроки, цены. На оценку менеджера это не влияет.'},
+ en: {tag: 'Feedback · 2026', h1: 'Help us get better for you', who: 'Who is answering?', team: 'Whole team',
+  lead: n => `${n} — thank you for trusting us with your work in 2026. We would value your honest view: what works and what we should fix.`,
+  vk: 'Recommended · faster', vt: 'Speak with an AI assistant', vp: 'All questions stay on screen. Answer in any order — AI sorts your words into the fields, you check and send.',
+  fk: 'Classic', ft: 'Fill in by hand', fp: 'The same questions: 0–10 scales and a few comment boxes.',
+  mgr: a => `Only Sino Services management will see your answers. Your manager is ${a}.`, back: '← Back',
+  vh: 'Tap the microphone and answer the questions below — in any order, in your own words',
+  m0: 'Any language is fine. Say scores as numbers, e.g. “speed — eight”. Tap again to finish.', m1: 'Recording… tap again to finish.', m2: 'Done. Record more or edit the text.',
+  mOff: 'Microphone is not available — type your answer below or upload a voice message, AI will sort it into the questions.',
+  mNo: 'No microphone access. Allow it in the browser or type your answer below.',
+  mKb: 'The browser blocked the microphone on this page. Easiest way: tap the box below, then the 🎤 key on your phone keyboard and speak — the text appears by itself. Then tap “Sort into questions”.',
+  rawph: 'The transcript will appear here. You can type too.', fill: 'Sort into questions', filling: 'Processing…', short: 'Please say or write at least a couple of sentences.',
+  upl: 'or upload a voice message', proc: 'Transcribing and sorting into questions…',
+  fillok: 'Done — filled answers are highlighted. Check them and complete any blanks.', fillerr: 'Could not process it — try again or fill in the fields by hand.',
+  send: 'Send', sending: 'Sending…', need: 'Please give at least the overall scores for your manager and for the company.', thx: 'Thank you!',
+  thxp: 'We will read every word. If you raised something specific, we will come back to you with what we changed.', again: 'Answer for another colleague',
+  lo: '0 — very poor', hi10: '10 — excellent', senderr: 'Could not send, please try again.',
+  sA: a => `Your manager — ${a}`, sAd: 'Rate only what your manager could influence — not government timelines, bank decisions or our prices.',
+  sB: 'Sino Services overall', sBd: 'This part is about the company: services, processes, timing, prices. It does not affect your manager’s score.'}
+};
+const Q = [
+ {s: 'A'},
+ {k: 'speed', t: 'n', ru: 'Оперативность и доступность', en: 'Responsiveness and availability', dru: 'Как быстро отвечал, был ли на связи, держал ли обещанные сроки ответа.', den: 'How fast they replied, whether they were reachable, whether they kept promised reply times.'},
+ {k: 'coord', t: 'n', ru: 'Координация и сопровождение', en: 'Coordination and follow-through', dru: 'Контролировал процесс, напоминал, сообщал статус, доводил вопрос до результата.', den: 'Kept control of the process, reminded you, updated on status, saw things through.'},
+ {k: 'comm', t: 'n', ru: 'Качество общения', en: 'Quality of communication', dru: 'Вежливость, понятные объяснения, внимание к вашей задаче.', den: 'Courtesy, clear explanations, real interest in your task.'},
+ {k: 'am', t: 'n', ru: 'Работа менеджера в целом за год', en: 'Your manager overall this year'},
+ {k: 'am_text', t: 't', ru: 'Что менеджер делает хорошо и что стоит улучшить?', en: 'What does your manager do well, and what should improve?', dru: 'Конкретные примеры особенно ценны.', den: 'Concrete examples help most.'},
+ {s: 'B'},
+ {k: 'company', t: 'n', ru: 'Работа Sino Services в целом за год', en: 'Sino Services overall this year', dru: 'Качество результата, сроки, удобство, экспертиза, цена и ценность.', den: 'Quality of results, timing, convenience, expertise, value for money.'},
+ {k: 'valuable', t: 't', ru: 'Какие наши услуги для вас самые ценные?', en: 'Which of our services matter most to you?', dru: 'Например: бухгалтерия, корпоративное сопровождение, регистрация, банковские счета.', den: 'E.g. accounting, corporate support, incorporation, bank accounts.'},
+ {k: 'improve', t: 't', ru: 'Какие услуги или процессы стоит улучшить?', en: 'Which services or processes should we improve?', dru: 'Что неудобно, что ускорить, что лишнее, что упростить.', den: 'What is inconvenient, what to speed up, what feels unnecessary, what to simplify.'},
+ {k: 'ceo', t: 't', ru: 'Если бы вы руководили Sino Services, что бы вы изменили в первую очередь?', en: 'If you ran Sino Services, what would you change first?'},
+ {k: 'recommend', t: 'n', ru: 'Насколько вероятно, что вы порекомендуете нас знакомым?', en: 'How likely are you to recommend us to others?'},
+];
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L = C.lang === 'en' ? 'en' : 'ru', who = null, voiceMode = true, ans = {};
+const t = k => T[L][k];
+
+function render() {
+  document.documentElement.lang = L;
+  $$('[data-t]').forEach(e => { const v = t(e.dataset.t); if (typeof v === 'string') e.textContent = v; });
+  $$('.lang button').forEach(x => x.setAttribute('aria-pressed', x.dataset.l === L));
+  $('#lead').textContent = t('lead')(C.contacts.join(', ') || C.client);
+  $('#mgr').textContent = t('mgr')(C.manager);
+  $('#raw').placeholder = t('rawph');
+  const team = t('team') + ' ' + C.client; if (!who || who.startsWith(T.ru.team) || who.startsWith(T.en.team)) who = team;
+  $('#who').innerHTML = [team, ...C.contacts].map(n => `<button class="chip" aria-pressed="${n === who}">${esc(n)}</button>`).join('');
+  $('#qs').innerHTML = Q.map(q => q.s
+    ? `<h3>${esc(q.s === 'A' ? t('sA')(C.manager) : t('sB'))}</h3><p class="sec">${esc(q.s === 'A' ? t('sAd') : t('sBd'))}</p>`
+    : `<div class="q" id="q-${q.k}"><span class="h">${esc(q[L])}</span>${q['d' + L] ? `<div class="d">${esc(q['d' + L])}</div>` : ''}${q.t === 'n'
+      ? `<div class="scale" data-k="${q.k}">${Array.from({length: 11}, (_, i) => `<button aria-pressed="${ans[q.k] === i}">${i}</button>`).join('')}</div><div class="ends"><span>${esc(t('lo'))}</span><span>${esc(t('hi10'))}</span></div>`
+      : `<textarea data-k="${q.k}">${esc(ans[q.k] || '')}</textarea>`}</div>`).join('');
+  micText();
+}
+$('#who').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; who = b.textContent; $$('#who .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+$$('.lang button').forEach(b => b.addEventListener('click', () => { L = b.dataset.l; render(); }));
+$('#qs').addEventListener('click', e => { const b = e.target.closest('.scale button'); if (!b) return; const s = b.parentElement; ans[s.dataset.k] = +b.textContent; [...s.children].forEach(x => x.setAttribute('aria-pressed', x === b)); });
+$('#qs').addEventListener('input', e => { if (e.target.dataset.k) ans[e.target.dataset.k] = e.target.value; });
+
+function go(id) {
+  if (id === 'voice' || id === 'form') { voiceMode = id === 'voice'; $('#voice').hidden = !voiceMode; id = 'form'; }
+  $$('section').forEach(s => s.classList.toggle('on', s.id === 's-' + id)); window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); });
+
+// ---- recording (MediaRecorder) ----
+let rec = null, chunks = [], micState = 'm0', busy = false, micBlocked = false;
+const isTouch = matchMedia('(pointer:coarse)').matches;
+const mic = $('#mic'), raw = $('#raw');
+function micText() { $('#micstate').textContent = t(micState); }
+if (!(navigator.mediaDevices && window.MediaRecorder)) { micBlocked = true; micState = isTouch ? 'mKb' : 'mOff'; }
+mic.addEventListener('click', async () => {
+  if (busy) return;
+  if (rec && rec.state === 'recording') { rec.stop(); return; }
+  if (micBlocked) { raw.focus(); return; }  // повторное нажатие сразу открывает клавиатуру с диктовкой
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio: true});
+    const type = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(x => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(x)) || '';
+    rec = new MediaRecorder(stream, type ? {mimeType: type} : undefined); chunks = [];
+    rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    rec.onstop = () => { stream.getTracks().forEach(x => x.stop()); mic.classList.remove('rec'); sendAudio(new Blob(chunks, {type: rec.mimeType || type || 'audio/webm'})); };
+    rec.start(); mic.classList.add('rec'); micState = 'm1'; micText();
+  } catch (e) {
+    micBlocked = true; micState = isTouch ? 'mKb' : 'mNo'; micText();
+    raw.focus(); raw.scrollIntoView({block: 'center', behavior: 'smooth'});
+  }
+});
+$('#file').addEventListener('change', e => { const f = e.target.files[0]; if (f) sendAudio(f); e.target.value = ''; });
+
+// Перекодируем в WAV 16 кГц моно: этот формат AI принимает надёжно (webm из Chrome — нет)
+async function toWav(blob) {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const buf = await new AC().decodeAudioData(await blob.arrayBuffer());
+  const rate = 16000, len = Math.ceil(buf.duration * rate);
+  const off = new OfflineAudioContext(1, len, rate);
+  const src = off.createBufferSource(); src.buffer = buf; src.connect(off.destination); src.start();
+  const pcm = (await off.startRendering()).getChannelData(0);
+  const dv = new DataView(new ArrayBuffer(44 + pcm.length * 2));
+  const w = (o, s) => [...s].forEach((c, i) => dv.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); dv.setUint32(4, 36 + pcm.length * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+  dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true); dv.setUint32(24, rate, true);
+  dv.setUint32(28, rate * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, 'data'); dv.setUint32(40, pcm.length * 2, true);
+  for (let i = 0; i < pcm.length; i++) { const v = Math.max(-1, Math.min(1, pcm[i])); dv.setInt16(44 + i * 2, v < 0 ? v * 0x8000 : v * 0x7fff, true); }
+  return new Blob([dv], {type: 'audio/wav'});
+}
+async function sendAudio(blob) {
+  let b = blob;
+  try { b = await toWav(blob); } catch (e) { /* отправим как есть */ }
+  const r = new FileReader();
+  r.onload = () => process({audio: String(r.result).split(',')[1], mime: b.type});
+  r.readAsDataURL(b);
+}
+$('#fill').addEventListener('click', () => {
+  if (raw.value.trim().length < 15) { msg(t('short'), true); return; }
+  process({});
+});
+function msg(s, bad) { const e = $('#verr'); e.textContent = s; e.style.color = bad ? '' : 'var(--tealx)'; }
+function process(extra) {
+  busy = true; mic.disabled = true; $('#fill').disabled = true;
+  $('#verr').innerHTML = '<span class="wait"></span>' + esc(t('proc')); $('#verr').style.color = 'var(--tealx)';
+  google.script.run
+    .withSuccessHandler(r => {
+      busy = false; mic.disabled = false; $('#fill').disabled = false;
+      if (r.transcript) raw.value = r.transcript;
+      const keys = Object.keys(r.answers || {});
+      keys.forEach(k => { ans[k] = r.answers[k]; });
+      render(); keys.forEach(k => { const el = $('#q-' + k); if (el) el.classList.add('filled'); });
+      micState = 'm2'; micText(); msg(keys.length ? t('fillok') : t('fillerr'), !keys.length);
+    })
+    .withFailureHandler(err => { busy = false; mic.disabled = false; $('#fill').disabled = false; msg((err && err.message) || t('fillerr'), true); })
+    .processAnswer(Object.assign({code: C.code, text: raw.value.trim(), lang: L}, extra));
+}
+
+// ---- send ----
+$('#send').addEventListener('click', () => {
+  $('#serr').textContent = '';
+  if (ans.am == null || ans.company == null) { $('#serr').textContent = t('need'); return; }
+  const b = $('#send'); b.disabled = true; b.textContent = t('sending');
+  google.script.run
+    .withSuccessHandler(() => { b.disabled = false; b.textContent = t('send'); ans = {}; raw.value = ''; render(); go('thanks'); })
+    .withFailureHandler(() => { b.disabled = false; b.textContent = t('send'); $('#serr').textContent = t('senderr'); })
+    .submitResponse({code: C.code, who, mode: voiceMode ? 'voice' : 'manual', lang: L, answers: ans, transcript: voiceMode ? raw.value.trim() : ''});
+});
+
+if (!DATA.ok) go('bad'); else render();
+}
+</script>
+</body>
+</html>
