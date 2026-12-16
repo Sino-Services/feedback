@@ -161,12 +161,12 @@ const MAIN = (C.contacts && C.contacts[0]) || C.client || '';
 const T = {
  ru: {h1: 'Ваш взгляд на нашу работу в 2026 году',
   lead: () => [`Благодарим вас за доверие. Мы понимаем, что обратная связь — это ваше время, которое вы уделяете нам, и вы вправе от неё отказаться. Поэтому мы постарались сделать анкету максимально простой, чтобы она заняла у вас минимум времени. Так или иначе, вашим главным интересом может быть то, что мы сможем услышать ваши комментарии и замечания, исправиться и сделаться для вас ещё более надёжными, быстрыми и удобными.`, `Будем очень благодарны, если вы всё же найдёте пару минут. Удобнее всего ответить голосом: просто наговорите ответ в микрофон, и система сама разложит всё по пунктам.`],
-  vk: 'Рекомендуем · быстрее', vt: 'Ответить голосом', vp: 'Все вопросы перед глазами. Говорите в любом порядке — AI разложит ответ по полям, вы проверите и отправите.',
-  fk: 'Классический вариант', ft: 'Заполнить вручную', fp: 'Те же вопросы: шкалы от 0 до 10 и несколько полей для комментариев.', start: 'Начать',
+  vk: 'Рекомендуем · быстрее', vt: 'Ответить голосом', vp: 'Три вопроса перед глазами. Говорите в любом порядке — AI разложит ответ по полям, вы проверите и отправите.',
+  fk: 'Классический вариант', ft: 'Заполнить вручную', fp: 'Три коротких блока: две оценки от 0 до 10 и поля для комментариев.', start: 'Начать',
   mgr: a => `Ответы и голосовые записи увидит только руководство Sino Services. Ваш менеджер — ${a}.`, back: '← Назад',
   resp: 'Кто отвечает', mainResp: 'Основной ответ', add: '+ Добавить ещё одного отвечающего', yourname: 'Имя отвечающего', colleague: n => `Коллега ${n}`,
   vh: 'Нажмите на микрофон и ответьте на вопросы ниже — в любом порядке, своими словами',
-  m0: 'Можно говорить на любом языке. Оценки называйте числом, например «скорость — восемь». Нажмите ещё раз, чтобы закончить.',
+  m0: 'Можно говорить на любом языке. Оценки называйте числом, например «менеджер — восемь». Нажмите ещё раз, чтобы закончить.',
   m1: 'Идёт запись… нажмите ещё раз, чтобы закончить.', m2: 'Готово. Можно записать ещё или поправить текст.',
   mOff: 'Микрофон недоступен — напечатайте ответ в поле ниже или загрузите голосовое сообщение.',
   mNo: 'Нет доступа к микрофону. Разрешите его в настройках браузера или напечатайте ответ ниже.',
@@ -175,20 +175,21 @@ const T = {
   upl: 'или загрузить голосовое сообщение', proc: 'Расшифровываем и раскладываем по вопросам…',
   fillok: 'Готово — заполненные ответы подсвечены. Проверьте и дополните пустые.', fillerr: 'Не получилось обработать — попробуйте ещё раз или заполните поля вручную.',
   send: 'Отправить', sendN: n => `Отправить ответы (${n})`, sending: 'Отправляем…',
-  need: n => `${n}: поставьте хотя бы общие оценки менеджера и компании.`, needName: 'Укажите имя каждого дополнительного отвечающего.',
+  need: n => `${n}: поставьте, пожалуйста, оценки менеджеру и компании (0–10).`, needName: 'Укажите имя каждого дополнительного отвечающего.',
   multi: 'Ответы всех отвечающих отправятся вместе.',
   thx: 'Спасибо', thxp: 'Мы прочитаем каждое слово. Если вы оставили конкретное замечание, мы вернёмся к вам с тем, что изменили.',
   lo: '0 — очень плохо', hi10: '10 — превосходно', senderr: 'Не удалось отправить, попробуйте ещё раз.',
   sA: a => `Ваш менеджер — ${a}`, sAd: 'Оценивайте только то, на что менеджер мог повлиять: не сроки госорганов, не решения банков и не стоимость услуг.',
-  sB: 'Sino Services в целом', sBd: 'Здесь — о компании: услуги, процессы, сроки, цены. На оценку менеджера это не влияет.'},
+  sB: 'Sino Services в целом', sBd: 'Здесь — о компании: услуги, качество, сроки, ошибки, не связанные с менеджером. На оценку менеджера это не влияет.',
+  sC: 'Планы на 2027 год', sCd: 'Необязательно, но нам очень поможет: так мы сможем заранее подготовиться к вашим задачам.'},
  en: {h1: 'Your view of our work in 2026',
   lead: () => [`Thank you for your trust. We know that feedback means giving us your time, and that you are free to decline. So we have made this survey as simple as we could, so that it takes as little of your time as possible. Either way, what matters most for you is that we hear your comments and concerns, fix what needs fixing and become even more reliable, faster and more convenient for you.`, `We would be very grateful if you could spare a couple of minutes. The easiest way is to answer by voice: just speak into the microphone, and the system will sort everything into the questions for you.`],
-  vk: 'Recommended · faster', vt: 'Answer by voice', vp: 'All questions stay on screen. Speak in any order — AI sorts your words into the fields, you check and send.',
-  fk: 'Classic', ft: 'Fill in by hand', fp: 'The same questions: 0–10 scales and a few comment boxes.', start: 'Start',
+  vk: 'Recommended · faster', vt: 'Answer by voice', vp: 'Three questions stay on screen. Speak in any order — AI sorts your words into the fields, you check and send.',
+  fk: 'Classic', ft: 'Fill in by hand', fp: 'Three short blocks: two 0–10 ratings and comment boxes.', start: 'Start',
   mgr: a => `Only Sino Services management will see your answers and voice recordings. Your manager is ${a}.`, back: '← Back',
   resp: 'Who is answering', mainResp: 'Main response', add: '+ Add another respondent', yourname: 'Respondent’s name', colleague: n => `Colleague ${n}`,
   vh: 'Tap the microphone and answer the questions below — in any order, in your own words',
-  m0: 'Any language is fine. Say scores as numbers, e.g. “speed — eight”. Tap again to finish.', m1: 'Recording… tap again to finish.', m2: 'Done. Record more or edit the text.',
+  m0: 'Any language is fine. Say scores as numbers, e.g. “manager — eight”. Tap again to finish.', m1: 'Recording… tap again to finish.', m2: 'Done. Record more or edit the text.',
   mOff: 'Microphone is not available — type your answer below or upload a voice message.',
   mNo: 'No microphone access. Allow it in your browser settings or type your answer below.',
   mKb: 'The browser blocked the microphone. Tap the box below, then the 🎤 key on your phone keyboard and speak. Then tap “Sort into questions”.',
@@ -196,26 +197,23 @@ const T = {
   upl: 'or upload a voice message', proc: 'Transcribing and sorting into questions…',
   fillok: 'Done — filled answers are highlighted. Check them and complete any blanks.', fillerr: 'Could not process it — try again or fill in the fields by hand.',
   send: 'Send', sendN: n => `Send answers (${n})`, sending: 'Sending…',
-  need: n => `${n}: please give at least the overall scores for your manager and for the company.`, needName: 'Please enter the name of each additional respondent.',
+  need: n => `${n}: please rate your manager and the company (0–10).`, needName: 'Please enter the name of each additional respondent.',
   multi: 'Answers from all respondents will be sent together.',
   thx: 'Thank you', thxp: 'We will read every word. If you raised something specific, we will come back to you with what we changed.',
   lo: '0 — very poor', hi10: '10 — excellent', senderr: 'Could not send, please try again.',
   sA: a => `Your manager — ${a}`, sAd: 'Rate only what your manager could influence — not government timelines, bank decisions or our prices.',
-  sB: 'Sino Services overall', sBd: 'This part is about the company: services, processes, timing, prices. It does not affect your manager’s score.'}
+  sB: 'Sino Services overall', sBd: 'This part is about the company: services, quality, timing, mistakes not related to your manager. It does not affect your manager’s score.',
+  sC: 'Plans for 2027', sCd: 'Optional, but very helpful: it lets us prepare for your tasks in advance.'}
 };
 const Q = [
  {s: 'A'},
- {k: 'speed', t: 'n', ru: 'Оперативность и доступность', en: 'Responsiveness and availability', dru: 'Как быстро отвечал, был ли на связи, держал ли обещанные сроки ответа.', den: 'How fast they replied, whether they were reachable, whether they kept promised reply times.'},
- {k: 'coord', t: 'n', ru: 'Координация и сопровождение', en: 'Coordination and follow-through', dru: 'Контролировал процесс, напоминал, сообщал статус, доводил вопрос до результата.', den: 'Kept control of the process, reminded you, updated on status, saw things through.'},
- {k: 'comm', t: 'n', ru: 'Качество общения', en: 'Quality of communication', dru: 'Вежливость, понятные объяснения, внимание к вашей задаче.', den: 'Courtesy, clear explanations, real interest in your task.'},
- {k: 'am', t: 'n', ru: 'Работа менеджера в целом за год', en: 'Your manager overall this year'},
- {k: 'am_text', t: 't', ru: 'Что менеджер делает хорошо и что стоит улучшить?', en: 'What does your manager do well, and what should improve?', dru: 'Конкретные примеры особенно ценны.', den: 'Concrete examples help most.'},
+ {k: 'am', t: 'n', ru: 'Как вам работалось с менеджером в этом году?', en: 'How was it working with your manager this year?'},
+ {k: 'am_text', t: 't', ru: 'Комментарий о менеджере', en: 'Comments about your manager', dru: 'Насколько был на связи и вовлечён в ваши задачи, доводил ли дела до результата, что понравилось, а что стоит улучшить.', den: 'How reachable and involved they were, whether they saw things through, what you liked and what should improve.'},
  {s: 'B'},
- {k: 'company', t: 'n', ru: 'Работа Sino Services в целом за год', en: 'Sino Services overall this year', dru: 'Качество результата, сроки, удобство, экспертиза, цена и ценность.', den: 'Quality of results, timing, convenience, expertise, value for money.'},
- {k: 'valuable', t: 't', ru: 'Какие наши услуги для вас самые ценные?', en: 'Which of our services matter most to you?', dru: 'Например: бухгалтерия, корпоративное сопровождение, регистрация, банковские счета.', den: 'E.g. accounting, corporate support, incorporation, bank accounts.'},
- {k: 'improve', t: 't', ru: 'Какие услуги или процессы стоит улучшить?', en: 'Which services or processes should we improve?', dru: 'Что неудобно, что ускорить, что лишнее, что упростить.', den: 'What is inconvenient, what to speed up, what feels unnecessary, what to simplify.'},
- {k: 'ceo', t: 't', ru: 'Если бы вы руководили Sino Services, что бы вы изменили в первую очередь?', en: 'If you ran Sino Services, what would you change first?'},
- {k: 'recommend', t: 'n', ru: 'Насколько вероятно, что вы порекомендуете нас знакомым?', en: 'How likely are you to recommend us to others?'},
+ {k: 'company', t: 'n', ru: 'Как вы оцениваете нашу работу в целом — услуги, качество, сроки?', en: 'How do you rate our work overall — services, quality, timing?'},
+ {k: 'company_text', t: 't', ru: 'Комментарий о компании', en: 'Comments about the company', dru: 'Что для вас самое ценное, где были ошибки или неудобства, не связанные с менеджером, что бы вы изменили в первую очередь.', den: 'What you value most, any mistakes or inconveniences not related to your manager, what you would change first.'},
+ {s: 'C'},
+ {k: 'plans', t: 't', ru: 'Какие у вас планы на 2027 год и чем мы могли бы помочь?', en: 'What are your plans for 2027, and how could we help?', dru: 'Новые проекты, страны, компании, банковские счета, услуги, которых вам у нас не хватает.', den: 'New projects, countries, companies, bank accounts, services you miss from us.'},
 ];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -260,7 +258,7 @@ function show() {
   $('#raw').value = P[cur].raw;
   let part = 0;
   $('#qs').innerHTML = Q.map(q => q.s
-    ? `<div class="part"><span class="n">${['I', 'II'][part++]}</span><h3>${esc(q.s === 'A' ? t('sA')(C.manager) : t('sB'))}</h3></div><p class="sec">${esc(q.s === 'A' ? t('sAd') : t('sBd'))}</p>`
+    ? `<div class="part"><span class="n">${['I', 'II', 'III'][part++]}</span><h3>${esc(q.s === 'A' ? t('sA')(C.manager) : t('s' + q.s))}</h3></div><p class="sec">${esc(t('s' + q.s + 'd'))}</p>`
     : `<div class="q${P[cur].filled.includes(q.k) ? ' filled' : ''}" id="q-${q.k}"><span class="h">${esc(q[L])}</span>${q['d' + L] ? `<div class="d">${esc(q['d' + L])}</div>` : ''}${q.t === 'n'
       ? `<div class="scale" data-k="${q.k}">${Array.from({length: 11}, (_, i) => `<button aria-pressed="${a[q.k] === i}">${i}</button>`).join('')}</div><div class="ends"><span>${esc(t('lo'))}</span><span>${esc(t('hi10'))}</span></div>`
       : `<textarea data-k="${q.k}">${esc(a[q.k] || '')}</textarea>`}</div>`).join('');
