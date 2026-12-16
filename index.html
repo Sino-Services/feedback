@@ -20,7 +20,7 @@ h1{font-size:clamp(30px,5vw,44px)}h2{font-size:26px}h3{font-size:22px;margin:34p
 .lang{display:flex;gap:4px}.lang button{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:4px 10px;font:13px Inter,sans-serif;cursor:pointer;min-height:32px}
 .lang button[aria-pressed=true]{background:#fff;color:var(--teal)}
 main{max-width:860px;margin:0 auto;padding:28px 18px 60px}
-.lead{color:var(--mute);max-width:64ch;margin:12px 0 24px}
+.lead{color:var(--mute);max-width:64ch;margin:12px 0 24px}.lead p{margin:0 0 10px}
 .who{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 26px}
 .chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 16px;font:15px Inter,sans-serif;cursor:pointer;min-height:44px}
 .chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
@@ -98,7 +98,7 @@ input[type=text]:focus{outline:2px solid var(--tealx);outline-offset:1px}
   <div class="eyebrow">Annual Feedback 2026</div>
   <h1 data-t="h1" style="margin-top:14px"></h1>
   <div class="rule"></div>
-  <p class="lead" id="lead"></p>
+  <div class="lead" id="lead"></div>
   <div class="choose">
     <button class="opt rec" data-go="voice"><span class="k" data-t="vk"></span><span class="t" data-t="vt"></span><p data-t="vp"></p><span class="go" data-t="start"></span></button>
     <button class="opt" data-go="form"><span class="k" data-t="fk"></span><span class="t" data-t="ft"></span><p data-t="fp"></p><span class="go" data-t="start"></span></button>
@@ -159,12 +159,12 @@ function main(DATA) {
 const C = DATA.client || {contacts: []};
 const MAIN = (C.contacts && C.contacts[0]) || C.client || '';
 const T = {
- ru: {h1: 'Помогите нам стать лучше для вас',
-  lead: n => `${n}, спасибо, что в 2026 году доверили нам ваши задачи. Нам важен ваш честный взгляд: что работает, а что стоит исправить. Это займёт 3–5 минут.`,
+ ru: {h1: 'Ваш взгляд на нашу работу в 2026 году',
+  lead: () => [`Благодарим вас за доверие. Мы понимаем, что обратная связь — это ваше время, которое вы уделяете нам, и вы вправе от неё отказаться. Поэтому мы постарались сделать анкету максимально простой, чтобы она заняла у вас минимум времени. Так или иначе, вашим главным интересом может быть то, что мы сможем услышать ваши комментарии и замечания, исправиться и сделаться для вас ещё более надёжными, быстрыми и удобными.`, `Будем очень благодарны, если вы всё же найдёте пару минут. Удобнее всего ответить голосом: просто наговорите ответ в микрофон, и система сама разложит всё по пунктам.`],
   vk: 'Рекомендуем · быстрее', vt: 'Ответить голосом', vp: 'Все вопросы перед глазами. Говорите в любом порядке — AI разложит ответ по полям, вы проверите и отправите.',
   fk: 'Классический вариант', ft: 'Заполнить вручную', fp: 'Те же вопросы: шкалы от 0 до 10 и несколько полей для комментариев.', start: 'Начать',
-  mgr: a => `Ответы увидит только руководство Sino Services. Ваш менеджер — ${a}.`, back: '← Назад',
-  resp: 'Кто отвечает', add: '+ Добавить ещё одного отвечающего', yourname: 'Имя отвечающего', colleague: n => `Коллега ${n}`,
+  mgr: a => `Ответы и голосовые записи увидит только руководство Sino Services. Ваш менеджер — ${a}.`, back: '← Назад',
+  resp: 'Кто отвечает', mainResp: 'Основной ответ', add: '+ Добавить ещё одного отвечающего', yourname: 'Имя отвечающего', colleague: n => `Коллега ${n}`,
   vh: 'Нажмите на микрофон и ответьте на вопросы ниже — в любом порядке, своими словами',
   m0: 'Можно говорить на любом языке. Оценки называйте числом, например «скорость — восемь». Нажмите ещё раз, чтобы закончить.',
   m1: 'Идёт запись… нажмите ещё раз, чтобы закончить.', m2: 'Готово. Можно записать ещё или поправить текст.',
@@ -181,12 +181,12 @@ const T = {
   lo: '0 — очень плохо', hi10: '10 — превосходно', senderr: 'Не удалось отправить, попробуйте ещё раз.',
   sA: a => `Ваш менеджер — ${a}`, sAd: 'Оценивайте только то, на что менеджер мог повлиять: не сроки госорганов, не решения банков и не стоимость услуг.',
   sB: 'Sino Services в целом', sBd: 'Здесь — о компании: услуги, процессы, сроки, цены. На оценку менеджера это не влияет.'},
- en: {h1: 'Help us get better for you',
-  lead: n => `${n}, thank you for trusting us with your work in 2026. We would value your honest view: what works and what we should fix. It takes 3–5 minutes.`,
+ en: {h1: 'Your view of our work in 2026',
+  lead: () => [`Thank you for your trust. We know that feedback means giving us your time, and that you are free to decline. So we have made this survey as simple as we could, so that it takes as little of your time as possible. Either way, what matters most for you is that we hear your comments and concerns, fix what needs fixing and become even more reliable, faster and more convenient for you.`, `We would be very grateful if you could spare a couple of minutes. The easiest way is to answer by voice: just speak into the microphone, and the system will sort everything into the questions for you.`],
   vk: 'Recommended · faster', vt: 'Answer by voice', vp: 'All questions stay on screen. Speak in any order — AI sorts your words into the fields, you check and send.',
   fk: 'Classic', ft: 'Fill in by hand', fp: 'The same questions: 0–10 scales and a few comment boxes.', start: 'Start',
-  mgr: a => `Only Sino Services management will see your answers. Your manager is ${a}.`, back: '← Back',
-  resp: 'Who is answering', add: '+ Add another respondent', yourname: 'Respondent’s name', colleague: n => `Colleague ${n}`,
+  mgr: a => `Only Sino Services management will see your answers and voice recordings. Your manager is ${a}.`, back: '← Back',
+  resp: 'Who is answering', mainResp: 'Main response', add: '+ Add another respondent', yourname: 'Respondent’s name', colleague: n => `Colleague ${n}`,
   vh: 'Tap the microphone and answer the questions below — in any order, in your own words',
   m0: 'Any language is fine. Say scores as numbers, e.g. “speed — eight”. Tap again to finish.', m1: 'Recording… tap again to finish.', m2: 'Done. Record more or edit the text.',
   mOff: 'Microphone is not available — type your answer below or upload a voice message.',
@@ -223,10 +223,10 @@ let L = C.lang === 'en' ? 'en' : 'ru', voiceMode = true;
 const t = k => T[L][k];
 
 // ---- респонденты: основной профиль + дополнительные по кнопке ----
-const P = [{name: MAIN, main: true, ans: {}, raw: '', filled: []}];
+const P = [{name: MAIN, main: true, ans: {}, raw: '', filled: [], audio: []}];
 let cur = 0;
 const ans = () => P[cur].ans;
-const label = (p, i) => p.main ? (p.name || C.client) : (p.name.trim() || t('colleague')(i + 1));
+const label = (p, i) => p.main ? t('mainResp') : (p.name.trim() || t('colleague')(i + 1));
 
 function renderPeople() {
   $('#people').innerHTML = P.map((p, i) => `<button class="pt" data-i="${i}" aria-pressed="${i === cur}">${esc(label(p, i))}${p.main ? '' : `<span class="x" data-del="${i}" aria-label="remove">×</span>`}</button>`).join('')
@@ -239,7 +239,7 @@ function renderPeople() {
 $('#people').addEventListener('click', e => {
   const d = e.target.closest('[data-del]');
   if (d) { const i = +d.dataset.del; P.splice(i, 1); if (cur >= P.length) cur = P.length - 1; if (cur === i) cur = 0; else if (cur > i) cur--; show(); return; }
-  if (e.target.closest('#addp')) { saveRaw(); P.push({name: '', ans: {}, raw: '', filled: []}); cur = P.length - 1; show(); $('#pname').focus(); return; }
+  if (e.target.closest('#addp')) { saveRaw(); P.push({name: '', ans: {}, raw: '', filled: [], audio: []}); cur = P.length - 1; show(); $('#pname').focus(); return; }
   const b = e.target.closest('.pt'); if (b) { saveRaw(); cur = +b.dataset.i; show(); }
 });
 $('#pname').addEventListener('input', e => { P[cur].name = e.target.value; $$('.pt')[cur].firstChild.textContent = label(P[cur], cur); });
@@ -249,7 +249,7 @@ function render() {
   document.documentElement.lang = L;
   $$('[data-t]').forEach(e => { const v = t(e.dataset.t); if (typeof v === 'string') e.textContent = v; });
   $$('.lang button').forEach(x => x.setAttribute('aria-pressed', x.dataset.l === L));
-  $('#lead').textContent = t('lead')(MAIN || C.client);
+  $('#lead').innerHTML = t('lead')().map(x => `<p>${x}</p>`).join('');
   $('#mgr').textContent = t('mgr')(C.manager);
   $('#raw').placeholder = t('rawph');
   show();
@@ -339,13 +339,14 @@ function lock(v) { busy = v; mic.disabled = v; fab.disabled = v; $('#fill').disa
 function process(extra) {
   const who = cur; lock(true);
   $('#verr').innerHTML = '<span class="wait"></span>' + esc(t('proc')); $('#verr').classList.remove('bad');
-  api_('process', Object.assign({code: C.code, text: raw.value.trim(), lang: L}, extra)).then(r => {
+  api_('process', Object.assign({code: C.code, text: raw.value.trim(), lang: L, who: label(P[who], who)}, extra)).then(r => {
     lock(false);
     const p = P[who];
     if (r.transcript) p.raw = r.transcript;
     const keys = Object.keys(r.answers || {});
     keys.forEach(k => { p.ans[k] = r.answers[k]; });
     p.filled = [...new Set(p.filled.concat(keys))];
+    if (r.audioUrl) p.audio.push(r.audioUrl);
     if (who === cur) show();
     micState = 'm2'; micText(); msg(keys.length ? t('fillok') : t('fillerr'), !keys.length);
   }, err => { lock(false); msg((err && err.message) || t('fillerr'), true); });
@@ -364,7 +365,7 @@ $('#send').addEventListener('click', async () => {
     for (let i = 0; i < P.length; i++) {
       const p = P[i];
       if (p.sent) continue;
-      await api_('submit', {code: C.code, who: label(p, i), mode: voiceMode ? 'voice' : 'manual', lang: L, answers: p.ans, transcript: voiceMode ? p.raw.trim() : ''});
+      await api_('submit', {code: C.code, who: label(p, i), mode: voiceMode ? 'voice' : 'manual', lang: L, answers: p.ans, transcript: voiceMode ? p.raw.trim() : '', audio: p.audio.join('\n')});
       p.sent = true;
     }
     go('thanks');
