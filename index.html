@@ -74,7 +74,7 @@ details{margin-top:40px;border-top:1px solid var(--line);padding-top:14px}summar
 .pt[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
 .pt .x{opacity:.7;font-size:17px;line-height:1}
 .add{border:1px dashed var(--tealx);background:none;color:var(--tealx);border-radius:999px;padding:9px 16px;font:15px Inter,sans-serif;cursor:pointer;min-height:44px}
-.vnote{display:inline-block;background:var(--hi);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;margin:12px 0 0;color:var(--ink)}.prevnote{background:var(--hi);border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0 6px}.namebox{margin:12px 0 0;max-width:420px}.namebox label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.vnote{display:inline-block;background:var(--hi);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;margin:12px 0 0;color:var(--ink)}.againbox{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}.againbox .note{margin:0 0 12px}.prevnote{background:var(--hi);border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0 6px}.namebox{margin:12px 0 0;max-width:420px}.namebox label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
 input[type=text]{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
 input[type=text]:focus{outline:2px solid var(--tealx);outline-offset:1px}
 .voice{margin-top:18px}
@@ -138,6 +138,7 @@ input[type=text]:focus{outline:2px solid var(--tealx);outline-offset:1px}
   <h2 data-t="thx" style="margin-top:14px"></h2>
   <div class="rule"></div>
   <p class="lead" data-t="thxp"></p>
+  <div class="againbox"><p class="note" data-t="againq"></p><button class="btn ghost" id="again" data-t="again"></button></div>
 </section>
 </main>
 <button class="fab" id="fab" aria-label="Microphone"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg></button>
@@ -191,6 +192,7 @@ const T = {
   send: 'Отправить', sendN: n => `Отправить ответы (${n})`, sending: 'Отправляем…',
   need: n => `${n}: поставьте, пожалуйста, оценки менеджеру и компании (0–10).`, needName: 'Укажите, пожалуйста, имя отвечающего.',
   multi: 'Ответы всех отвечающих отправятся вместе.',
+  againq: 'Хотите, чтобы ответил ещё кто-то из ваших коллег? Он может открыть ту же ссылку у себя или ответить прямо здесь.', again: 'Ответить ещё одному коллеге',
   thx: 'Спасибо', thxp: 'Мы прочитаем каждое слово. Если вы оставили конкретное замечание, мы вернёмся к вам с тем, что изменили.',
   lo: '0 — очень плохо', hi10: '10 — превосходно', senderr: 'Не удалось отправить, попробуйте ещё раз.',
   sA: a => `Ваш менеджер — ${a}`, sAd: 'Оценивайте только то, на что менеджер мог повлиять: не сроки госорганов, не решения банков и не стоимость услуг.',
@@ -216,6 +218,7 @@ const T = {
   send: 'Send', sendN: n => `Send answers (${n})`, sending: 'Sending…',
   need: n => `${n}: please rate your manager and the company (0–10).`, needName: 'Please enter the respondent’s name.',
   multi: 'Answers from all respondents will be sent together.',
+  againq: 'Would another colleague like to answer? They can open the same link on their device or answer right here.', again: 'Answer as another colleague',
   thx: 'Thank you', thxp: 'We will read every word. If you raised something specific, we will come back to you with what we changed.',
   lo: '0 — very poor', hi10: '10 — excellent', senderr: 'Could not send, please try again.',
   sA: a => `Your manager — ${a}`, sAd: 'Rate only what your manager could influence — not government timelines, bank decisions or our prices.',
@@ -238,7 +241,7 @@ let L = C.lang === 'en' ? 'en' : 'ru', voiceMode = true;
 const t = k => T[L][k];
 
 // ---- респонденты: основной профиль + дополнительные по кнопке ----
-const PREV = +DATA.prev || 0;
+let PREV = +DATA.prev || 0;
 const P = [{name: '', main: true, ans: {}, raw: '', filled: [], audio: []}];
 let cur = 0;
 const ans = () => P[cur].ans;
@@ -478,6 +481,7 @@ $('#send').addEventListener('click', async () => {
       await api_('submit', {code: C.code, who: label(p, i), mode: voiceMode ? 'voice' : 'manual', lang: L, answers: p.ans, transcript: voiceMode ? p.raw.trim() : '', audio: p.audio.join('\n')});
       p.sent = true;
     }
+    PREV += P.filter(p => !p.skip).length;
     clearDraft(); go('thanks');
   } catch (e) {
     report('submit', String(e && e.message || e));
@@ -485,6 +489,12 @@ $('#send').addEventListener('click', async () => {
   }
 });
 
+// новый отвечающий после отправки: чистая анкета, имя обязательно
+$('#again').addEventListener('click', () => {
+  P.splice(0, P.length, {name: '', main: true, ans: {}, raw: '', filled: [], audio: []}); cur = 0;
+  $('#send').disabled = false; $('#serr').textContent = ''; msg('', false); micState = micBlocked ? micState : 'm0';
+  render(); go('home');
+});
 if (!DATA.ok) go('bad'); else render();
 }
 </script>
