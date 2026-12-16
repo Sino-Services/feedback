@@ -2,8 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sino Services — feedback 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5d63">
+<meta name="robots" content="noindex">
+<title>Sino Services — Annual Feedback 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -60,47 +62,84 @@ textarea:focus{outline:2px solid var(--tealx);outline-offset:1px}
 details{margin-top:40px;border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:44px}
 .mic:disabled{opacity:.5}.up{font-size:14px;color:var(--tealx);cursor:pointer;text-decoration:underline;background:none;border:0;padding:0;min-height:32px}
 .wait{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes sp{to{transform:rotate(360deg)}}
+
+/* --- additions for v2 layout, in the original style --- */
+.top{padding:0 20px}.top-in{width:100%;max-width:860px;margin:0 auto;min-height:52px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:600}.brand span{font-weight:400;opacity:.85;margin-left:10px;padding-left:10px;border-left:1px solid rgba(255,255,255,.4)}
+.eyebrow{font-size:13px;font-weight:600;color:var(--tealx);letter-spacing:.04em}
+.rule{display:none}
+.opt .go{display:none}
+.people{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.pt{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 16px;font:15px Inter,sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
+.pt[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.pt .x{opacity:.7;font-size:17px;line-height:1}
+.add{border:1px dashed var(--tealx);background:none;color:var(--tealx);border-radius:999px;padding:9px 16px;font:15px Inter,sans-serif;cursor:pointer;min-height:44px}
+.namebox{margin:12px 0 0;max-width:420px}.namebox label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input[type=text]{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+input[type=text]:focus{outline:2px solid var(--tealx);outline-offset:1px}
+.voice{margin-top:18px}
+.vtxt b{display:block}
+.msg{font-size:14px;margin-top:8px;color:var(--tealx)}.msg.bad{color:var(--warn)}
+.part{margin:34px 0 4px}.part .n{display:none}.part h3{margin:0}
+.q{border-top:0}
+.sendbar{margin-top:26px}.sendbar .hint{font-size:13px;color:var(--mute);margin-top:8px}
+.center{text-align:left}
+.fab{position:fixed;right:18px;bottom:max(18px,env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;border:0;background:var(--teal);color:#fff;display:none;place-items:center;z-index:8;box-shadow:0 8px 20px -6px rgba(0,0,0,.4);cursor:pointer}
+.fab.show{display:grid}.fab.rec{background:var(--warn)}
+#boot{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);color:var(--mute);z-index:20;padding:24px;text-align:center;font:16px Inter,sans-serif}
+@media(max-width:560px){.brand span{display:none}.scale{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.voice{position:static}}
 </style>
 </head>
 <body>
-<div id="boot" style="position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);color:var(--mute);font:16px Inter,sans-serif;z-index:9;padding:24px;text-align:center">Загрузка… / Loading…</div>
-<div class="top"><b>Sino Services</b><span data-t="tag"></span><div class="lang"><button data-l="ru" aria-pressed="true">RU</button><button data-l="en" aria-pressed="false">EN</button></div></div>
+<div id="boot">Sino Services</div>
+<header class="top"><div class="top-in"><div class="brand">Sino Services<span>Annual Feedback 2026</span></div><div class="lang"><button data-l="ru" aria-pressed="true">RU</button><button data-l="en" aria-pressed="false">EN</button></div></div></header>
 <main>
 <section id="s-home" class="on">
-  <h1 data-t="h1"></h1>
+  <div class="eyebrow">Annual Feedback 2026</div>
+  <h1 data-t="h1" style="margin-top:14px"></h1>
+  <div class="rule"></div>
   <p class="lead" id="lead"></p>
-  <div><b data-t="who"></b></div>
-  <div class="who" id="who"></div>
   <div class="choose">
-    <button class="opt rec" data-go="voice"><span class="k" data-t="vk"></span><span class="t" data-t="vt"></span><p data-t="vp"></p></button>
-    <button class="opt" data-go="form"><span class="k" data-t="fk"></span><span class="t" data-t="ft"></span><p data-t="fp"></p></button>
+    <button class="opt rec" data-go="voice"><span class="k" data-t="vk"></span><span class="t" data-t="vt"></span><p data-t="vp"></p><span class="go" data-t="start"></span></button>
+    <button class="opt" data-go="form"><span class="k" data-t="fk"></span><span class="t" data-t="ft"></span><p data-t="fp"></p><span class="go" data-t="start"></span></button>
   </div>
   <p class="note" id="mgr"></p>
 </section>
 
 <section id="s-form">
   <button class="back" data-go="home" data-t="back"></button>
+  <div class="eyebrow" data-t="resp"></div>
+  <div class="people" id="people" style="margin-top:12px"></div>
+  <div class="namebox" id="namebox" hidden><label for="pname" data-t="yourname"></label><input type="text" id="pname" autocomplete="name"></div>
+
   <div class="voice" id="voice">
     <div class="vrow">
-      <button class="mic" id="mic"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg></button>
+      <button class="mic" id="mic" aria-label="Microphone"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg></button>
       <div class="vtxt"><b data-t="vh"></b><div class="state" id="micstate"></div></div>
     </div>
     <textarea id="raw"></textarea>
-    <div class="row"><button class="btn" id="fill" data-t="fill"></button><label class="up"><span data-t="upl"></span><input type="file" id="file" accept="audio/*" hidden></label><span class="err" id="verr"></span></div>
+    <div class="row"><button class="btn" id="fill" data-t="fill"></button><label class="up"><span data-t="upl"></span><input type="file" id="file" accept="audio/*" hidden></label></div>
+    <div class="msg" id="verr"></div>
   </div>
+
   <div id="qs"></div>
-  <div class="row"><button class="btn" id="send" data-t="send"></button><span class="err" id="serr"></span></div>
+  <div class="sendbar">
+    <button class="btn" id="send" data-t="send"></button>
+    <div class="msg bad" id="serr"></div>
+    <div class="hint" id="sendhint"></div>
+  </div>
 </section>
 
-<section id="s-bad"><h2>Ссылка недействительна / Invalid link</h2><p class="lead">Пожалуйста, откройте ссылку из письма ещё раз. Please open the link from the email again.</p></section>
-<section id="s-thanks" class="thanks">
-  <h2 data-t="thx"></h2>
+<section id="s-bad" class="center"><div class="eyebrow">Annual Feedback 2026</div><h2 style="margin-top:14px">Ссылка недействительна<br>Invalid link</h2><div class="rule"></div><p class="lead">Пожалуйста, откройте ссылку из письма ещё раз.<br>Please open the link from the email again.</p></section>
+<section id="s-thanks" class="center">
+  <div class="eyebrow">Annual Feedback 2026</div>
+  <h2 data-t="thx" style="margin-top:14px"></h2>
+  <div class="rule"></div>
   <p class="lead" data-t="thxp"></p>
-  <div class="row"><button class="btn ghost" data-go="home" data-t="again"></button></div>
 </section>
-
-
 </main>
+<button class="fab" id="fab" aria-label="Microphone"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg></button>
+
 <script>
 /* ===== Адрес Apps Script (Deploy → Web app URL, заканчивается на /exec) ===== */
 const API = 'https://script.google.com/a/macros/sino-services.com/s/AKfycbyDVM_Jtgh4vu-des-9ylgH5JISqXptD1Kyq8we7wO9Z6Xq20OfvXosqsaFjSj33kN2/exec';
@@ -109,16 +148,6 @@ function api_(action, payload) {
   return fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({action, payload})})
     .then(r => r.json()).then(j => { if (!j.ok) throw new Error(j.error || 'Server error'); return j.result; });
 }
-// та же логика, что google.script.run в Apps Script, но через fetch
-window.google = {script: {}};
-Object.defineProperty(google.script, 'run', {get() {
-  let ok = () => {}, fail = () => {};
-  const r = {
-    withSuccessHandler(f) { ok = f; return r; }, withFailureHandler(f) { fail = f; return r; },
-    processAnswer(a) { api_('process', a).then(ok, fail); }, submitResponse(a) { api_('submit', a).then(ok, fail); }
-  };
-  return r;
-}});
 window.addEventListener('DOMContentLoaded', () => {
   const code = new URLSearchParams(location.search).get('c') || '';
   api_('client', {code})
@@ -128,41 +157,48 @@ window.addEventListener('DOMContentLoaded', () => {
 
 function main(DATA) {
 const C = DATA.client || {contacts: []};
+const MAIN = (C.contacts && C.contacts[0]) || C.client || '';
 const T = {
- ru: {tag: 'Обратная связь · 2026', h1: 'Помогите нам стать лучше для вас', who: 'Кто отвечает?', team: 'Вся команда',
-  lead: n => `${n} — спасибо, что в 2026 году доверили нам ваши задачи. Нам важен ваш честный взгляд: что работает, а что стоит исправить.`,
-  vk: 'Рекомендуем · быстрее', vt: 'Наговорить с AI-помощником', vp: 'Все вопросы перед глазами. Говорите в любом порядке — AI сам разложит ответ по полям, вы проверите и отправите.',
-  fk: 'Классический вариант', ft: 'Заполнить вручную', fp: 'Те же вопросы: шкалы от 0 до 10 и несколько полей для комментариев.',
+ ru: {h1: 'Помогите нам стать лучше для вас',
+  lead: n => `${n}, спасибо, что в 2026 году доверили нам ваши задачи. Нам важен ваш честный взгляд: что работает, а что стоит исправить. Это займёт 3–5 минут.`,
+  vk: 'Рекомендуем · быстрее', vt: 'Ответить голосом', vp: 'Все вопросы перед глазами. Говорите в любом порядке — AI разложит ответ по полям, вы проверите и отправите.',
+  fk: 'Классический вариант', ft: 'Заполнить вручную', fp: 'Те же вопросы: шкалы от 0 до 10 и несколько полей для комментариев.', start: 'Начать',
   mgr: a => `Ответы увидит только руководство Sino Services. Ваш менеджер — ${a}.`, back: '← Назад',
+  resp: 'Кто отвечает', add: '+ Добавить ещё одного отвечающего', yourname: 'Имя отвечающего', colleague: n => `Коллега ${n}`,
   vh: 'Нажмите на микрофон и ответьте на вопросы ниже — в любом порядке, своими словами',
   m0: 'Можно говорить на любом языке. Оценки называйте числом, например «скорость — восемь». Нажмите ещё раз, чтобы закончить.',
   m1: 'Идёт запись… нажмите ещё раз, чтобы закончить.', m2: 'Готово. Можно записать ещё или поправить текст.',
-  mOff: 'Микрофон недоступен — напечатайте ответ в поле ниже или загрузите голосовое сообщение, AI разложит его по вопросам.',
-  mNo: 'Нет доступа к микрофону. Разрешите его в браузере или напечатайте ответ ниже.',
-  mKb: 'Браузер не дал доступ к микрофону на этой странице. Проще всего: нажмите на поле ниже, затем на значок 🎤 на клавиатуре телефона и говорите — текст появится сам. Потом нажмите «Разложить по вопросам».',
-  rawph: 'Здесь появится расшифровка. Можно и напечатать.', fill: 'Разложить по вопросам', filling: 'Обрабатываем…', short: 'Скажите или напишите хотя бы пару предложений.',
+  mOff: 'Микрофон недоступен — напечатайте ответ в поле ниже или загрузите голосовое сообщение.',
+  mNo: 'Нет доступа к микрофону. Разрешите его в настройках браузера или напечатайте ответ ниже.',
+  mKb: 'Браузер не дал доступ к микрофону. Нажмите на поле ниже, затем на 🎤 на клавиатуре телефона и говорите. Потом — «Разложить по вопросам».',
+  rawph: 'Здесь появится расшифровка. Можно и напечатать.', fill: 'Разложить по вопросам', short: 'Скажите или напишите хотя бы пару предложений.',
   upl: 'или загрузить голосовое сообщение', proc: 'Расшифровываем и раскладываем по вопросам…',
   fillok: 'Готово — заполненные ответы подсвечены. Проверьте и дополните пустые.', fillerr: 'Не получилось обработать — попробуйте ещё раз или заполните поля вручную.',
-  send: 'Отправить', sending: 'Отправляем…', need: 'Поставьте хотя бы общие оценки менеджера и компании.', thx: 'Спасибо!',
-  thxp: 'Мы прочитаем каждое слово. Если вы оставили конкретное замечание, мы вернёмся к вам с тем, что изменили.', again: 'Ответить за другого коллегу',
+  send: 'Отправить', sendN: n => `Отправить ответы (${n})`, sending: 'Отправляем…',
+  need: n => `${n}: поставьте хотя бы общие оценки менеджера и компании.`, needName: 'Укажите имя каждого дополнительного отвечающего.',
+  multi: 'Ответы всех отвечающих отправятся вместе.',
+  thx: 'Спасибо', thxp: 'Мы прочитаем каждое слово. Если вы оставили конкретное замечание, мы вернёмся к вам с тем, что изменили.',
   lo: '0 — очень плохо', hi10: '10 — превосходно', senderr: 'Не удалось отправить, попробуйте ещё раз.',
   sA: a => `Ваш менеджер — ${a}`, sAd: 'Оценивайте только то, на что менеджер мог повлиять: не сроки госорганов, не решения банков и не стоимость услуг.',
   sB: 'Sino Services в целом', sBd: 'Здесь — о компании: услуги, процессы, сроки, цены. На оценку менеджера это не влияет.'},
- en: {tag: 'Feedback · 2026', h1: 'Help us get better for you', who: 'Who is answering?', team: 'Whole team',
-  lead: n => `${n} — thank you for trusting us with your work in 2026. We would value your honest view: what works and what we should fix.`,
-  vk: 'Recommended · faster', vt: 'Speak with an AI assistant', vp: 'All questions stay on screen. Answer in any order — AI sorts your words into the fields, you check and send.',
-  fk: 'Classic', ft: 'Fill in by hand', fp: 'The same questions: 0–10 scales and a few comment boxes.',
+ en: {h1: 'Help us get better for you',
+  lead: n => `${n}, thank you for trusting us with your work in 2026. We would value your honest view: what works and what we should fix. It takes 3–5 minutes.`,
+  vk: 'Recommended · faster', vt: 'Answer by voice', vp: 'All questions stay on screen. Speak in any order — AI sorts your words into the fields, you check and send.',
+  fk: 'Classic', ft: 'Fill in by hand', fp: 'The same questions: 0–10 scales and a few comment boxes.', start: 'Start',
   mgr: a => `Only Sino Services management will see your answers. Your manager is ${a}.`, back: '← Back',
+  resp: 'Who is answering', add: '+ Add another respondent', yourname: 'Respondent’s name', colleague: n => `Colleague ${n}`,
   vh: 'Tap the microphone and answer the questions below — in any order, in your own words',
   m0: 'Any language is fine. Say scores as numbers, e.g. “speed — eight”. Tap again to finish.', m1: 'Recording… tap again to finish.', m2: 'Done. Record more or edit the text.',
-  mOff: 'Microphone is not available — type your answer below or upload a voice message, AI will sort it into the questions.',
-  mNo: 'No microphone access. Allow it in the browser or type your answer below.',
-  mKb: 'The browser blocked the microphone on this page. Easiest way: tap the box below, then the 🎤 key on your phone keyboard and speak — the text appears by itself. Then tap “Sort into questions”.',
-  rawph: 'The transcript will appear here. You can type too.', fill: 'Sort into questions', filling: 'Processing…', short: 'Please say or write at least a couple of sentences.',
+  mOff: 'Microphone is not available — type your answer below or upload a voice message.',
+  mNo: 'No microphone access. Allow it in your browser settings or type your answer below.',
+  mKb: 'The browser blocked the microphone. Tap the box below, then the 🎤 key on your phone keyboard and speak. Then tap “Sort into questions”.',
+  rawph: 'The transcript will appear here. You can type too.', fill: 'Sort into questions', short: 'Please say or write at least a couple of sentences.',
   upl: 'or upload a voice message', proc: 'Transcribing and sorting into questions…',
   fillok: 'Done — filled answers are highlighted. Check them and complete any blanks.', fillerr: 'Could not process it — try again or fill in the fields by hand.',
-  send: 'Send', sending: 'Sending…', need: 'Please give at least the overall scores for your manager and for the company.', thx: 'Thank you!',
-  thxp: 'We will read every word. If you raised something specific, we will come back to you with what we changed.', again: 'Answer for another colleague',
+  send: 'Send', sendN: n => `Send answers (${n})`, sending: 'Sending…',
+  need: n => `${n}: please give at least the overall scores for your manager and for the company.`, needName: 'Please enter the name of each additional respondent.',
+  multi: 'Answers from all respondents will be sent together.',
+  thx: 'Thank you', thxp: 'We will read every word. If you raised something specific, we will come back to you with what we changed.',
   lo: '0 — very poor', hi10: '10 — excellent', senderr: 'Could not send, please try again.',
   sA: a => `Your manager — ${a}`, sAd: 'Rate only what your manager could influence — not government timelines, bank decisions or our prices.',
   sB: 'Sino Services overall', sBd: 'This part is about the company: services, processes, timing, prices. It does not affect your manager’s score.'}
@@ -183,61 +219,95 @@ const Q = [
 ];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let L = C.lang === 'en' ? 'en' : 'ru', who = null, voiceMode = true, ans = {};
+let L = C.lang === 'en' ? 'en' : 'ru', voiceMode = true;
 const t = k => T[L][k];
+
+// ---- респонденты: основной профиль + дополнительные по кнопке ----
+const P = [{name: MAIN, main: true, ans: {}, raw: '', filled: []}];
+let cur = 0;
+const ans = () => P[cur].ans;
+const label = (p, i) => p.main ? (p.name || C.client) : (p.name.trim() || t('colleague')(i + 1));
+
+function renderPeople() {
+  $('#people').innerHTML = P.map((p, i) => `<button class="pt" data-i="${i}" aria-pressed="${i === cur}">${esc(label(p, i))}${p.main ? '' : `<span class="x" data-del="${i}" aria-label="remove">×</span>`}</button>`).join('')
+    + `<button class="add" id="addp">${esc(t('add'))}</button>`;
+  $('#namebox').hidden = P[cur].main;
+  $('#pname').value = P[cur].main ? '' : P[cur].name;
+  $('#send').textContent = P.length > 1 ? t('sendN')(P.length) : t('send');
+  $('#sendhint').textContent = P.length > 1 ? t('multi') : '';
+}
+$('#people').addEventListener('click', e => {
+  const d = e.target.closest('[data-del]');
+  if (d) { const i = +d.dataset.del; P.splice(i, 1); if (cur >= P.length) cur = P.length - 1; if (cur === i) cur = 0; else if (cur > i) cur--; show(); return; }
+  if (e.target.closest('#addp')) { saveRaw(); P.push({name: '', ans: {}, raw: '', filled: []}); cur = P.length - 1; show(); $('#pname').focus(); return; }
+  const b = e.target.closest('.pt'); if (b) { saveRaw(); cur = +b.dataset.i; show(); }
+});
+$('#pname').addEventListener('input', e => { P[cur].name = e.target.value; $$('.pt')[cur].firstChild.textContent = label(P[cur], cur); });
+function saveRaw() { P[cur].raw = $('#raw').value; }
 
 function render() {
   document.documentElement.lang = L;
   $$('[data-t]').forEach(e => { const v = t(e.dataset.t); if (typeof v === 'string') e.textContent = v; });
   $$('.lang button').forEach(x => x.setAttribute('aria-pressed', x.dataset.l === L));
-  $('#lead').textContent = t('lead')(C.contacts.join(', ') || C.client);
+  $('#lead').textContent = t('lead')(MAIN || C.client);
   $('#mgr').textContent = t('mgr')(C.manager);
   $('#raw').placeholder = t('rawph');
-  const team = t('team') + ' ' + C.client; if (!who || who.startsWith(T.ru.team) || who.startsWith(T.en.team)) who = team;
-  $('#who').innerHTML = [team, ...C.contacts].map(n => `<button class="chip" aria-pressed="${n === who}">${esc(n)}</button>`).join('');
+  show();
+}
+function show() {
+  renderPeople();
+  const a = ans();
+  $('#raw').value = P[cur].raw;
+  let part = 0;
   $('#qs').innerHTML = Q.map(q => q.s
-    ? `<h3>${esc(q.s === 'A' ? t('sA')(C.manager) : t('sB'))}</h3><p class="sec">${esc(q.s === 'A' ? t('sAd') : t('sBd'))}</p>`
-    : `<div class="q" id="q-${q.k}"><span class="h">${esc(q[L])}</span>${q['d' + L] ? `<div class="d">${esc(q['d' + L])}</div>` : ''}${q.t === 'n'
-      ? `<div class="scale" data-k="${q.k}">${Array.from({length: 11}, (_, i) => `<button aria-pressed="${ans[q.k] === i}">${i}</button>`).join('')}</div><div class="ends"><span>${esc(t('lo'))}</span><span>${esc(t('hi10'))}</span></div>`
-      : `<textarea data-k="${q.k}">${esc(ans[q.k] || '')}</textarea>`}</div>`).join('');
+    ? `<div class="part"><span class="n">${['I', 'II'][part++]}</span><h3>${esc(q.s === 'A' ? t('sA')(C.manager) : t('sB'))}</h3></div><p class="sec">${esc(q.s === 'A' ? t('sAd') : t('sBd'))}</p>`
+    : `<div class="q${P[cur].filled.includes(q.k) ? ' filled' : ''}" id="q-${q.k}"><span class="h">${esc(q[L])}</span>${q['d' + L] ? `<div class="d">${esc(q['d' + L])}</div>` : ''}${q.t === 'n'
+      ? `<div class="scale" data-k="${q.k}">${Array.from({length: 11}, (_, i) => `<button aria-pressed="${a[q.k] === i}">${i}</button>`).join('')}</div><div class="ends"><span>${esc(t('lo'))}</span><span>${esc(t('hi10'))}</span></div>`
+      : `<textarea data-k="${q.k}">${esc(a[q.k] || '')}</textarea>`}</div>`).join('');
   micText();
 }
-$('#who').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; who = b.textContent; $$('#who .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); });
-$$('.lang button').forEach(b => b.addEventListener('click', () => { L = b.dataset.l; render(); }));
-$('#qs').addEventListener('click', e => { const b = e.target.closest('.scale button'); if (!b) return; const s = b.parentElement; ans[s.dataset.k] = +b.textContent; [...s.children].forEach(x => x.setAttribute('aria-pressed', x === b)); });
-$('#qs').addEventListener('input', e => { if (e.target.dataset.k) ans[e.target.dataset.k] = e.target.value; });
+$$('.lang button').forEach(b => b.addEventListener('click', () => { saveRaw(); L = b.dataset.l; render(); }));
+$('#qs').addEventListener('click', e => { const b = e.target.closest('.scale button'); if (!b) return; const s = b.parentElement; ans()[s.dataset.k] = +b.textContent; [...s.children].forEach(x => x.setAttribute('aria-pressed', x === b)); });
+$('#qs').addEventListener('input', e => { if (e.target.dataset.k) ans()[e.target.dataset.k] = e.target.value; });
 
 function go(id) {
   if (id === 'voice' || id === 'form') { voiceMode = id === 'voice'; $('#voice').hidden = !voiceMode; id = 'form'; }
   $$('section').forEach(s => s.classList.toggle('on', s.id === 's-' + id)); window.scrollTo(0, 0);
+  fabCheck();
 }
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); });
 
-// ---- recording (MediaRecorder) ----
+// ---- запись (MediaRecorder) ----
 let rec = null, chunks = [], micState = 'm0', busy = false, micBlocked = false;
 const isTouch = matchMedia('(pointer:coarse)').matches;
-const mic = $('#mic'), raw = $('#raw');
+const mic = $('#mic'), raw = $('#raw'), fab = $('#fab');
 function micText() { $('#micstate').textContent = t(micState); }
 if (!(navigator.mediaDevices && window.MediaRecorder)) { micBlocked = true; micState = isTouch ? 'mKb' : 'mOff'; }
-mic.addEventListener('click', async () => {
+async function toggleRec() {
   if (busy) return;
   if (rec && rec.state === 'recording') { rec.stop(); return; }
-  if (micBlocked) { raw.focus(); return; }  // повторное нажатие сразу открывает клавиатуру с диктовкой
+  if (micBlocked) { raw.scrollIntoView({block: 'center'}); raw.focus(); return; }
   try {
     const stream = await navigator.mediaDevices.getUserMedia({audio: true});
     const type = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(x => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(x)) || '';
     rec = new MediaRecorder(stream, type ? {mimeType: type} : undefined); chunks = [];
     rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-    rec.onstop = () => { stream.getTracks().forEach(x => x.stop()); mic.classList.remove('rec'); sendAudio(new Blob(chunks, {type: rec.mimeType || type || 'audio/webm'})); };
-    rec.start(); mic.classList.add('rec'); micState = 'm1'; micText();
+    rec.onstop = () => { stream.getTracks().forEach(x => x.stop()); mic.classList.remove('rec'); fab.classList.remove('rec'); sendAudio(new Blob(chunks, {type: rec.mimeType || type || 'audio/webm'})); };
+    rec.start(); mic.classList.add('rec'); fab.classList.add('rec'); micState = 'm1'; micText();
   } catch (e) {
     micBlocked = true; micState = isTouch ? 'mKb' : 'mNo'; micText();
     raw.focus(); raw.scrollIntoView({block: 'center', behavior: 'smooth'});
   }
-});
+}
+mic.addEventListener('click', toggleRec);
+fab.addEventListener('click', toggleRec);
+// плавающая кнопка микрофона, когда основная ушла за экран
+let micVisible = true;
+new IntersectionObserver(es => { micVisible = es[0].isIntersecting; fabCheck(); }).observe(mic);
+function fabCheck() { fab.classList.toggle('show', voiceMode && $('#s-form').classList.contains('on') && !micVisible && !micBlocked); }
 $('#file').addEventListener('change', e => { const f = e.target.files[0]; if (f) sendAudio(f); e.target.value = ''; });
 
-// Перекодируем в WAV 16 кГц моно: этот формат AI принимает надёжно (webm из Chrome — нет)
+// Перекодируем в WAV 16 кГц моно: этот формат AI принимает надёжно
 async function toWav(blob) {
   const AC = window.AudioContext || window.webkitAudioContext;
   const buf = await new AC().decodeAudioData(await blob.arrayBuffer());
@@ -264,32 +334,43 @@ $('#fill').addEventListener('click', () => {
   if (raw.value.trim().length < 15) { msg(t('short'), true); return; }
   process({});
 });
-function msg(s, bad) { const e = $('#verr'); e.textContent = s; e.style.color = bad ? '' : 'var(--tealx)'; }
+function msg(s, bad) { const e = $('#verr'); e.textContent = s; e.classList.toggle('bad', !!bad); }
+function lock(v) { busy = v; mic.disabled = v; fab.disabled = v; $('#fill').disabled = v; }
 function process(extra) {
-  busy = true; mic.disabled = true; $('#fill').disabled = true;
-  $('#verr').innerHTML = '<span class="wait"></span>' + esc(t('proc')); $('#verr').style.color = 'var(--tealx)';
-  google.script.run
-    .withSuccessHandler(r => {
-      busy = false; mic.disabled = false; $('#fill').disabled = false;
-      if (r.transcript) raw.value = r.transcript;
-      const keys = Object.keys(r.answers || {});
-      keys.forEach(k => { ans[k] = r.answers[k]; });
-      render(); keys.forEach(k => { const el = $('#q-' + k); if (el) el.classList.add('filled'); });
-      micState = 'm2'; micText(); msg(keys.length ? t('fillok') : t('fillerr'), !keys.length);
-    })
-    .withFailureHandler(err => { busy = false; mic.disabled = false; $('#fill').disabled = false; msg((err && err.message) || t('fillerr'), true); })
-    .processAnswer(Object.assign({code: C.code, text: raw.value.trim(), lang: L}, extra));
+  const who = cur; lock(true);
+  $('#verr').innerHTML = '<span class="wait"></span>' + esc(t('proc')); $('#verr').classList.remove('bad');
+  api_('process', Object.assign({code: C.code, text: raw.value.trim(), lang: L}, extra)).then(r => {
+    lock(false);
+    const p = P[who];
+    if (r.transcript) p.raw = r.transcript;
+    const keys = Object.keys(r.answers || {});
+    keys.forEach(k => { p.ans[k] = r.answers[k]; });
+    p.filled = [...new Set(p.filled.concat(keys))];
+    if (who === cur) show();
+    micState = 'm2'; micText(); msg(keys.length ? t('fillok') : t('fillerr'), !keys.length);
+  }, err => { lock(false); msg((err && err.message) || t('fillerr'), true); });
 }
 
-// ---- send ----
-$('#send').addEventListener('click', () => {
-  $('#serr').textContent = '';
-  if (ans.am == null || ans.company == null) { $('#serr').textContent = t('need'); return; }
+// ---- отправка: каждый отвечающий — отдельная строка в таблице ----
+$('#send').addEventListener('click', async () => {
+  saveRaw(); $('#serr').textContent = '';
+  for (let i = 0; i < P.length; i++) {
+    const p = P[i];
+    if (!p.main && !p.name.trim()) { cur = i; show(); $('#serr').textContent = t('needName'); $('#pname').focus(); return; }
+    if (p.ans.am == null || p.ans.company == null) { cur = i; show(); $('#serr').textContent = t('need')(label(p, i)); return; }
+  }
   const b = $('#send'); b.disabled = true; b.textContent = t('sending');
-  google.script.run
-    .withSuccessHandler(() => { b.disabled = false; b.textContent = t('send'); ans = {}; raw.value = ''; render(); go('thanks'); })
-    .withFailureHandler(() => { b.disabled = false; b.textContent = t('send'); $('#serr').textContent = t('senderr'); })
-    .submitResponse({code: C.code, who, mode: voiceMode ? 'voice' : 'manual', lang: L, answers: ans, transcript: voiceMode ? raw.value.trim() : ''});
+  try {
+    for (let i = 0; i < P.length; i++) {
+      const p = P[i];
+      if (p.sent) continue;
+      await api_('submit', {code: C.code, who: label(p, i), mode: voiceMode ? 'voice' : 'manual', lang: L, answers: p.ans, transcript: voiceMode ? p.raw.trim() : ''});
+      p.sent = true;
+    }
+    go('thanks');
+  } catch (e) {
+    b.disabled = false; renderPeople(); $('#serr').textContent = t('senderr');
+  }
 });
 
 if (!DATA.ok) go('bad'); else render();
