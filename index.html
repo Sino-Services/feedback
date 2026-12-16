@@ -103,7 +103,7 @@ details{margin-top:40px;border-top:1px solid var(--line);padding-top:14px}summar
 </main>
 <script>
 /* ===== Адрес Apps Script (Deploy → Web app URL, заканчивается на /exec) ===== */
-const API = 'PASTE_WEBAPP_URL_HERE';
+const API = 'https://script.google.com/a/macros/sino-services.com/s/AKfycbyDVM_Jtgh4vu-des-9ylgH5JISqXptD1Kyq8we7wO9Z6Xq20OfvXosqsaFjSj33kN2/exec';
 
 function api_(action, payload) {
   return fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({action, payload})})
