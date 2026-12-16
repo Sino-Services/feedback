@@ -74,7 +74,7 @@ details{margin-top:40px;border-top:1px solid var(--line);padding-top:14px}summar
 .pt[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
 .pt .x{opacity:.7;font-size:17px;line-height:1}
 .add{border:1px dashed var(--tealx);background:none;color:var(--tealx);border-radius:999px;padding:9px 16px;font:15px Inter,sans-serif;cursor:pointer;min-height:44px}
-.namebox{margin:12px 0 0;max-width:420px}.namebox label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.prevnote{background:var(--hi);border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0 6px}.namebox{margin:12px 0 0;max-width:420px}.namebox label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
 input[type=text]{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
 input[type=text]:focus{outline:2px solid var(--tealx);outline-offset:1px}
 .voice{margin-top:18px}
@@ -109,8 +109,9 @@ input[type=text]:focus{outline:2px solid var(--tealx);outline-offset:1px}
 <section id="s-form">
   <button class="back" data-go="home" data-t="back"></button>
   <div class="eyebrow" data-t="resp"></div>
+  <div class="prevnote" id="prevnote" hidden></div>
   <div class="people" id="people" style="margin-top:12px"></div>
-  <div class="namebox" id="namebox" hidden><label for="pname" data-t="yourname"></label><input type="text" id="pname" autocomplete="name"></div>
+  <div class="namebox" id="namebox" hidden><label for="pname" id="namelbl"></label><input type="text" id="pname" autocomplete="name"></div>
 
   <div class="voice" id="voice">
     <div class="vrow">
@@ -164,7 +165,7 @@ const T = {
   vk: 'Рекомендуем · быстрее', vt: 'Ответить голосом', vp: 'Три вопроса перед глазами. Говорите в любом порядке — AI разложит ответ по полям, вы проверите и отправите.',
   fk: 'Классический вариант', ft: 'Заполнить вручную', fp: 'Три коротких блока: две оценки от 0 до 10 и поля для комментариев.', start: 'Начать',
   mgr: a => `Ответы и голосовые записи увидит только руководство Sino Services. Ваш менеджер — ${a}.`, back: '← Назад',
-  resp: 'Кто отвечает', mainResp: 'Основной ответ', add: '+ Добавить ещё одного отвечающего', yourname: 'Имя отвечающего', colleague: n => `Коллега ${n}`,
+  resp: 'Кто отвечает', mainResp: 'Основной ответ', optional: 'Необязательно', prev: n => n === 1 ? 'По этой ссылке уже ответил 1 человек — спасибо! Если вы коллега, укажите, пожалуйста, своё имя.' : `По этой ссылке уже ответили ${n} человек — спасибо! Если вы коллега, укажите, пожалуйста, своё имя.`, add: '+ Добавить ещё одного отвечающего', yourname: 'Ваше имя', colleague: n => `Коллега ${n}`,
   vh: 'Нажмите на микрофон и ответьте на вопросы ниже — в любом порядке, своими словами',
   m0: 'Можно говорить на любом языке. Оценки называйте числом, например «менеджер — восемь». Нажмите ещё раз, чтобы закончить.',
   m1: 'Идёт запись… нажмите ещё раз, чтобы закончить.', m2: 'Готово. Можно записать ещё или поправить текст.',
@@ -175,7 +176,7 @@ const T = {
   upl: 'или загрузить голосовое сообщение', proc: 'Расшифровываем и раскладываем по вопросам…',
   fillok: 'Готово — заполненные ответы подсвечены. Проверьте и дополните пустые.', fillerr: 'Не получилось обработать — попробуйте ещё раз или заполните поля вручную.',
   send: 'Отправить', sendN: n => `Отправить ответы (${n})`, sending: 'Отправляем…',
-  need: n => `${n}: поставьте, пожалуйста, оценки менеджеру и компании (0–10).`, needName: 'Укажите имя каждого дополнительного отвечающего.',
+  need: n => `${n}: поставьте, пожалуйста, оценки менеджеру и компании (0–10).`, needName: 'Укажите, пожалуйста, имя отвечающего.',
   multi: 'Ответы всех отвечающих отправятся вместе.',
   thx: 'Спасибо', thxp: 'Мы прочитаем каждое слово. Если вы оставили конкретное замечание, мы вернёмся к вам с тем, что изменили.',
   lo: '0 — очень плохо', hi10: '10 — превосходно', senderr: 'Не удалось отправить, попробуйте ещё раз.',
@@ -187,7 +188,7 @@ const T = {
   vk: 'Recommended · faster', vt: 'Answer by voice', vp: 'Three questions stay on screen. Speak in any order — AI sorts your words into the fields, you check and send.',
   fk: 'Classic', ft: 'Fill in by hand', fp: 'Three short blocks: two 0–10 ratings and comment boxes.', start: 'Start',
   mgr: a => `Only Sino Services management will see your answers and voice recordings. Your manager is ${a}.`, back: '← Back',
-  resp: 'Who is answering', mainResp: 'Main response', add: '+ Add another respondent', yourname: 'Respondent’s name', colleague: n => `Colleague ${n}`,
+  resp: 'Who is answering', mainResp: 'Main response', optional: 'Optional', prev: n => `${n === 1 ? '1 person has' : n + ' people have'} already answered via this link — thank you! If you are a colleague, please enter your name.`, add: '+ Add another respondent', yourname: 'Your name', colleague: n => `Colleague ${n}`,
   vh: 'Tap the microphone and answer the questions below — in any order, in your own words',
   m0: 'Any language is fine. Say scores as numbers, e.g. “manager — eight”. Tap again to finish.', m1: 'Recording… tap again to finish.', m2: 'Done. Record more or edit the text.',
   mOff: 'Microphone is not available — type your answer below or upload a voice message.',
@@ -197,7 +198,7 @@ const T = {
   upl: 'or upload a voice message', proc: 'Transcribing and sorting into questions…',
   fillok: 'Done — filled answers are highlighted. Check them and complete any blanks.', fillerr: 'Could not process it — try again or fill in the fields by hand.',
   send: 'Send', sendN: n => `Send answers (${n})`, sending: 'Sending…',
-  need: n => `${n}: please rate your manager and the company (0–10).`, needName: 'Please enter the name of each additional respondent.',
+  need: n => `${n}: please rate your manager and the company (0–10).`, needName: 'Please enter the respondent’s name.',
   multi: 'Answers from all respondents will be sent together.',
   thx: 'Thank you', thxp: 'We will read every word. If you raised something specific, we will come back to you with what we changed.',
   lo: '0 — very poor', hi10: '10 — excellent', senderr: 'Could not send, please try again.',
@@ -221,16 +222,19 @@ let L = C.lang === 'en' ? 'en' : 'ru', voiceMode = true;
 const t = k => T[L][k];
 
 // ---- респонденты: основной профиль + дополнительные по кнопке ----
-const P = [{name: MAIN, main: true, ans: {}, raw: '', filled: [], audio: []}];
+const PREV = +DATA.prev || 0;
+const P = [{name: '', main: true, ans: {}, raw: '', filled: [], audio: []}];
 let cur = 0;
 const ans = () => P[cur].ans;
-const label = (p, i) => p.main ? t('mainResp') : (p.name.trim() || t('colleague')(i + 1));
+const label = (p, i) => p.name.trim() || (p.main ? t('mainResp') : t('colleague')(i + 1));
 
 function renderPeople() {
   $('#people').innerHTML = P.map((p, i) => `<button class="pt" data-i="${i}" aria-pressed="${i === cur}">${esc(label(p, i))}${p.main ? '' : `<span class="x" data-del="${i}" aria-label="remove">×</span>`}</button>`).join('')
     + `<button class="add" id="addp">${esc(t('add'))}</button>`;
-  $('#namebox').hidden = P[cur].main;
-  $('#pname').value = P[cur].main ? '' : P[cur].name;
+  $('#namebox').hidden = false;
+  $('#pname').value = P[cur].name;
+  $('#pname').placeholder = P[cur].main && !PREV ? t('optional') : '';
+  $('#namelbl').textContent = t('yourname');
   $('#send').textContent = P.length > 1 ? t('sendN')(P.length) : t('send');
   $('#sendhint').textContent = P.length > 1 ? t('multi') : '';
 }
@@ -247,6 +251,7 @@ function render() {
   document.documentElement.lang = L;
   $$('[data-t]').forEach(e => { const v = t(e.dataset.t); if (typeof v === 'string') e.textContent = v; });
   $$('.lang button').forEach(x => x.setAttribute('aria-pressed', x.dataset.l === L));
+  $('#prevnote').hidden = !PREV; if (PREV) $('#prevnote').textContent = t('prev')(PREV);
   $('#lead').innerHTML = t('lead')().map(x => `<p>${x}</p>`).join('');
   $('#mgr').textContent = t('mgr')(C.manager);
   $('#raw').placeholder = t('rawph');
@@ -353,16 +358,20 @@ function process(extra) {
 // ---- отправка: каждый отвечающий — отдельная строка в таблице ----
 $('#send').addEventListener('click', async () => {
   saveRaw(); $('#serr').textContent = '';
+  // пустой «Основной ответ» не отправляем, если коллега заполнил только свой профиль
+  const empty = p => !Object.values(p.ans).some(v => v !== '' && v != null) && !p.raw.trim();
+  P.forEach(p => { p.skip = p.main && P.length > 1 && empty(p); });
   for (let i = 0; i < P.length; i++) {
     const p = P[i];
-    if (!p.main && !p.name.trim()) { cur = i; show(); $('#serr').textContent = t('needName'); $('#pname').focus(); return; }
+    if (p.skip) continue;
+    if ((!p.main || PREV) && !p.name.trim()) { cur = i; show(); $('#serr').textContent = t('needName'); $('#pname').focus(); return; }
     if (p.ans.am == null || p.ans.company == null) { cur = i; show(); $('#serr').textContent = t('need')(label(p, i)); return; }
   }
   const b = $('#send'); b.disabled = true; b.textContent = t('sending');
   try {
     for (let i = 0; i < P.length; i++) {
       const p = P[i];
-      if (p.sent) continue;
+      if (p.sent || p.skip) continue;
       await api_('submit', {code: C.code, who: label(p, i), mode: voiceMode ? 'voice' : 'manual', lang: L, answers: p.ans, transcript: voiceMode ? p.raw.trim() : '', audio: p.audio.join('\n')});
       p.sent = true;
     }
