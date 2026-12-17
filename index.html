@@ -172,7 +172,7 @@ const C = DATA.client || {contacts: []};
 const MAIN = (C.contacts && C.contacts[0]) || C.client || '';
 const T = {
  ru: {h1: 'Ваш взгляд на нашу работу в 2026 году',
-  lead: () => [`Благодарим вас за доверие. Мы понимаем, что обратная связь — это ваше время, которое вы уделяете нам, и вы вправе от неё отказаться. Поэтому мы постарались сделать анкету максимально простой, чтобы она заняла у вас минимум времени. Так или иначе, вашим главным интересом может быть то, что мы сможем услышать ваши комментарии и замечания, исправиться и сделаться для вас ещё более надёжными, быстрыми и удобными.`, `Будем очень благодарны, если вы всё же найдёте пару минут. Удобнее всего ответить голосом: просто наговорите ответ в микрофон, и система сама разложит всё по пунктам.`],
+  lead: () => [`Благодарим вас за доверие. Мы понимаем, что обратная связь — это ваше время, которое вы уделяете нам, поэтому мы постарались сделать анкету максимально простой, чтобы она заняла у вас минимум времени.`, `Удобнее всего ответить голосом: просто наговорите ответ в микрофон, и система сама разложит всё по пунктам.`],
   vk: 'Рекомендуем · быстрее', vt: 'Ответить голосом', vp: 'Три вопроса перед глазами. Говорите сколько угодно и в любом порядке — AI разложит ответ по полям, вы проверите и отправите.',
   fk: 'Классический вариант', ft: 'Заполнить вручную', fp: 'Три коротких блока: две оценки от 0 до 10 и поля для комментариев.', start: 'Начать',
   mgr: a => `Ответы и голосовые записи увидит только руководство Sino Services. Ваш менеджер — ${a}.`, back: '← Назад',
@@ -199,7 +199,7 @@ const T = {
   sB: 'Sino Services в целом', sBd: 'Здесь — о компании: услуги, качество, сроки, ошибки, не связанные с менеджером. На оценку менеджера это не влияет.',
   sC: 'Планы на 2027 год', sCd: 'Необязательно, но нам очень поможет: так мы сможем заранее подготовиться к вашим задачам.'},
  en: {h1: 'Your view of our work in 2026',
-  lead: () => [`Thank you for your trust. We know that feedback means giving us your time, and that you are free to decline. So we have made this survey as simple as we could, so that it takes as little of your time as possible. Either way, what matters most for you is that we hear your comments and concerns, fix what needs fixing and become even more reliable, faster and more convenient for you.`, `We would be very grateful if you could spare a couple of minutes. The easiest way is to answer by voice: just speak into the microphone, and the system will sort everything into the questions for you.`],
+  lead: () => [`Thank you for your trust. We know that feedback means giving us your time, so we have made this survey as simple as we could, so that it takes as little of your time as possible.`, `We would be very grateful if you could spare a couple of minutes. The easiest way is to answer by voice: just speak into the microphone, and the system will sort everything into the questions for you.`],
   vk: 'Recommended · faster', vt: 'Answer by voice', vp: 'Three questions stay on screen. Speak as long as you like, in any order — AI sorts your words into the fields, you check and send.',
   fk: 'Classic', ft: 'Fill in by hand', fp: 'Three short blocks: two 0–10 ratings and comment boxes.', start: 'Start',
   mgr: a => `Only Sino Services management will see your answers and voice recordings. Your manager is ${a}.`, back: '← Back',
