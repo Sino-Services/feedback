@@ -40,7 +40,7 @@ section{display:none}section.on{display:block}
 @keyframes pulse{50%{box-shadow:0 0 0 10px rgba(180,68,43,.18)}}
 @media(prefers-reduced-motion:reduce){.mic.rec{animation:none}}
 .vtxt{flex:1 1 260px}.state{color:var(--mute);font-size:14px}
-#raw{min-height:70px;margin-top:10px;font-size:15px}
+#raw{min-height:70px;margin-top:10px;font-size:16px}
 textarea{width:100%;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:96px;resize:vertical}
 textarea:focus{outline:2px solid var(--tealx);outline-offset:1px}
 .btn{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:46px}
@@ -454,6 +454,7 @@ function process() {
     const keys = Object.keys(r.answers || {});
     keys.forEach(k => { p.ans[k] = r.answers[k]; });
     p.filled = [...new Set(p.filled.concat(keys))];
+    if (r.name && !p.name.trim()) p.name = r.name;   // человек представился в записи — подставляем имя
     if (who === cur) show();
     saveDraft();
     micState = 'm2'; micText(); msg(keys.length ? t('fillok') : t('fillerr'), !keys.length);
